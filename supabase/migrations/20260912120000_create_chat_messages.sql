@@ -18,12 +18,9 @@ FOR INSERT
 TO anon, authenticated
 WITH CHECK (true);
 
--- Política para leitura das mensagens
-CREATE POLICY "Permitir leitura de mensagens no chat"
-ON public.chat_messages
-FOR SELECT
-TO anon, authenticated
-USING (true);
+-- A política SELECT pública foi retirada por segurança.
+-- As permissões e a leitura exclusiva para admin são definidas pela
+-- migração canônica 0002_secure_portfolio_chat_and_events em drizzle/migrations.
 
 -- Índices para consultas otimizadas por sessão e data
 CREATE INDEX IF NOT EXISTS idx_chat_messages_session ON public.chat_messages (session_id);

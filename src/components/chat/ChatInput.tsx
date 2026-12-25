@@ -47,6 +47,8 @@ export const ChatInput = ({ onSend, isLoading }: ChatInputProps) => {
           placeholder="Pergunte qualquer coisa sobre o Thalgy..."
           className="min-h-[48px] max-h-[104px] resize-none pr-12 py-3 rounded-[20px] border-border/50 focus-visible:ring-blue-500/30 bg-muted/30 shadow-inner"
           disabled={isLoading}
+          maxLength={6000}
+          aria-label="Pergunta para a IA do Thalgy"
           rows={1}
         />
         <Button
@@ -60,7 +62,7 @@ export const ChatInput = ({ onSend, isLoading }: ChatInputProps) => {
       </div>
       <div className="text-center mt-2">
         <span className="text-[10px] text-muted-foreground">
-          Pressione Enter para enviar, Shift + Enter para nova linha
+          Conversas são registradas para análise pelo responsável. Não envie dados sensíveis.
         </span>
       </div>
     </div>

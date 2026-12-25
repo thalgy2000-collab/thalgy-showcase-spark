@@ -1,9 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useRef } from "react";
 import { getSessionId } from "../utils/session";
-import { sendGeminiChatMessage } from "../services/geminiChat";
+import { sendPortfolioChatMessage } from "../services/portfolioChat";
 import { toast } from "sonner";
 
-import { trackChatMessage } from "../services/chatTracker";
 
 export interface Message {
   id: string;
@@ -18,32 +17,13 @@ export const useChat = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [sessionId, setSessionId] = useState<string>("");
 
-  useEffect(() => {
-    // Initialize session ID
-    setSessionId(getSessionId());
-
-    // Load messages from local storage
-    const storedMessages = localStorage.getItem("chat_messages");
-    if (storedMessages) {
-      try {
-        setMessages(JSON.parse(storedMessages));
-      } catch (e) {
-        console.error("Failed to parse stored messages", e);
-      }
-    }
-  }, []);
-
-  // Sync messages to local storage whenever they change
-  useEffect(() => {
-    if (messages.length > 0) {
-      localStorage.setItem("chat_messages", JSON.stringify(messages));
-    }
-  }, [messages]);
+  const inFlight = useRef(false);
 
   const toggleChat = () => setIsOpen((prev) => !prev);
 
   const sendMessage = async (text: string) => {
-    if (!text.trim()) return;
+    if (!text.trim() || inFlight.current) return;
+    inFlight.current = true;
 
     const currentSessionId = sessionId || getSessionId();
     if (!sessionId) setSessionId(currentSessionId);
@@ -59,15 +39,8 @@ export const useChat = () => {
     setMessages(updatedMessages);
     setIsLoading(true);
 
-    // Track user message in Supabase
-    trackChatMessage({
-      sessionId: currentSessionId,
-      sender: "user",
-      message: text.trim(),
-    });
-
     try {
-      const outputText = await sendGeminiChatMessage(updatedMessages);
+      const outputText = await sendPortfolioChatMessage(updatedMessages, currentSessionId);
 
       const newAiMessage: Message = {
         id: crypto.randomUUID(),
@@ -77,18 +50,9 @@ export const useChat = () => {
       };
       setMessages((prev) => [...prev, newAiMessage]);
 
-      // Track AI response in Supabase
-      trackChatMessage({
-        sessionId: currentSessionId,
-        sender: "ai",
-        message: outputText,
-        metadata: {
-          model: import.meta.env.VITE_GEMINI_MODEL || "gemini-3.5-flash",
-        },
-      });
     } catch (error: any) {
       const errorMsg =
-        error?.message || "Desculpe, ocorreu um erro ao conectar com o Gemini.";
+        error?.message || "Não foi possível concluir a conversa.";
       toast.error(errorMsg, {
         action: {
           label: "Tentar novamente",
@@ -96,16 +60,8 @@ export const useChat = () => {
         },
       });
 
-      // Track failed attempt in Supabase
-      trackChatMessage({
-        sessionId: currentSessionId,
-        sender: "ai",
-        message: `[ERRO]: ${errorMsg}`,
-        metadata: {
-          is_error: true,
-        },
-      });
     } finally {
+      inFlight.current = false;
       setIsLoading(false);
     }
   };
