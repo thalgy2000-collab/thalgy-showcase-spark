@@ -10,37 +10,10 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
-      chat_messages: {
-        Row: {
-          created_at: string
-          id: string
-          message: string
-          metadata: Json | null
-          sender: string
-          session_id: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          message: string
-          metadata?: Json | null
-          sender: string
-          session_id: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          message?: string
-          metadata?: Json | null
-          sender?: string
-          session_id?: string
-        }
-        Relationships: []
-      }
       certifications: {
         Row: {
           created_at: string
@@ -50,6 +23,7 @@ export type Database = {
           sort_order: number | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -80,6 +54,7 @@ export type Database = {
           status: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           degree: string
@@ -112,6 +87,7 @@ export type Database = {
           id: string
           image_url: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -153,6 +129,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           company: string
           created_at?: string
@@ -200,6 +177,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           created_at?: string
