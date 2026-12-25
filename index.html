@@ -14,7 +14,7 @@
     --paper-alt:#EDEFEA;
     --ink:#12141A;
     --ink-soft:#565B63;
-    --accent:#3A5A78;
+    --portfolio-accent:hsl(209 35% 35%);
     --accent-soft:#DCE6EC;
     --line:#D9DBD3;
     --maxw:960px;
@@ -37,9 +37,9 @@
     margin:0 0 .5em;
     color:var(--ink);
   }
-  a{color:var(--accent);text-decoration:none;}
+  a{color:var(--portfolio-accent);text-decoration:none;}
   a:hover{text-decoration:underline;}
-  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--portfolio-accent); outline-offset:3px;}
   .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
   p{margin:0 0 1em; color:var(--ink-soft); max-width:62ch;}
 
@@ -58,19 +58,19 @@
   .logo:hover{text-decoration:none;}
   .navlinks{display:flex; gap:28px; align-items:center;}
   .navlinks a{color:var(--ink-soft); font-size:.92rem;}
-  .navlinks a:hover{color:var(--accent);}
+  .navlinks a:hover{color:var(--portfolio-accent);}
   .cta-btn{
     background:var(--ink); color:var(--paper) !important;
     padding:9px 18px; border-radius:2px; font-size:.9rem;
     text-decoration:none !important;
   }
-  .cta-btn:hover{background:var(--accent);}
+  .cta-btn:hover{background:var(--portfolio-accent);}
   .navtoggle{display:none;}
 
   /* Hero */
   .hero{padding:96px 0 72px; border-bottom:1px solid var(--line);}
   .eyebrow{
-    display:inline-block; font-size:.85rem; color:var(--accent);
+    display:inline-block; font-size:.85rem; color:var(--portfolio-accent);
     letter-spacing:.02em; margin-bottom:18px;
   }
   .hero h1{font-size:clamp(2.1rem,4.5vw,3.2rem); max-width:16ch;}
@@ -83,12 +83,12 @@
     text-decoration:none !important;
   }
   .btn.primary{background:var(--ink); color:var(--paper) !important;}
-  .btn.primary:hover{background:var(--accent); border-color:var(--accent);}
-  .btn.ghost:hover{border-color:var(--accent); color:var(--accent) !important;}
+  .btn.primary:hover{background:var(--portfolio-accent); border-color:var(--portfolio-accent);}
+  .btn.ghost:hover{border-color:var(--portfolio-accent); color:var(--portfolio-accent) !important;}
 
   section{padding:72px 0; border-bottom:1px solid var(--line);}
   .section-label{
-    font-size:.85rem; color:var(--accent); margin-bottom:8px; display:block;
+    font-size:.85rem; color:var(--portfolio-accent); margin-bottom:8px; display:block;
   }
   .section-head{max-width:60ch; margin-bottom:44px;}
   .section-head h2{font-size:clamp(1.6rem,3vw,2.1rem);}
@@ -99,7 +99,7 @@
     font-size:.78rem; padding:5px 11px; border:1px solid var(--line);
     border-radius:2px; color:var(--ink-soft); background:var(--paper-alt);
   }
-  .tag.status{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
+  .tag.status{border-color:var(--portfolio-accent); color:var(--portfolio-accent); background:var(--accent-soft);}
   .case-grid{display:grid; grid-template-columns:1fr 1fr; gap:36px; margin-top:12px;}
   .case-block h3{font-size:1.05rem; margin-bottom:.4em;}
   .case-block{padding-top:4px;}
@@ -388,7 +388,7 @@
   .job h3{font-size:1.1rem; margin-bottom:2px;}
   .job ul{margin:10px 0 0; padding-left:18px; color:var(--ink-soft);}
   .job li{margin-bottom:6px;}
-  .job li .metric{color:var(--accent); font-weight:600;}
+  .job li .metric{color:var(--portfolio-accent); font-weight:600;}
 
   /* Skills */
   .skills-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:32px;}
@@ -404,11 +404,11 @@
     cursor:pointer; text-align:left; font-family:inherit;
   }
   .cert-badge:hover{
-    border-color:var(--accent); transform:translateY(-2px);
+    border-color:var(--portfolio-accent); transform:translateY(-2px);
     box-shadow:0 6px 14px rgba(0,0,0,.06);
   }
   .cert-badge strong{display:block; color:var(--ink); font-family:'Fraunces',serif; font-weight:500; margin-bottom:2px;}
-  .cert-badge .cert-link-text{font-size:.78rem; color:var(--accent); display:inline-block; margin-top:4px;}
+  .cert-badge .cert-link-text{font-size:.78rem; color:var(--portfolio-accent); display:inline-block; margin-top:4px;}
 
   /* Certificate Modal */
   .cert-modal{
@@ -457,7 +457,7 @@
   }
   .cert-modal-tag{
     display:inline-block; font-size:.75rem; text-transform:uppercase;
-    letter-spacing:.05em; color:var(--accent); font-weight:600; margin-bottom:4px;
+    letter-spacing:.05em; color:var(--portfolio-accent); font-weight:600; margin-bottom:4px;
   }
   .cert-modal-title{
     margin:0; font-family:'Fraunces',serif; font-size:1.35rem; color:var(--ink);
