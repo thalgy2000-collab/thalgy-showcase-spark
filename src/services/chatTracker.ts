@@ -1,4 +1,22 @@
 import { supabase } from "../integrations/supabase/client";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database, Json } from "../integrations/supabase/types";
+
+// Optional legacy tracking table: keep its contract local when it is not
+// provisioned in the generated schema. Missing-table errors remain nonfatal.
+type ChatTrackingDatabase = Omit<Database, "public"> & {
+  public: Omit<Database["public"], "Tables"> & {
+    Tables: Database["public"]["Tables"] & {
+      chat_messages: {
+        Row: { id: string; session_id: string; sender: string; message: string; metadata: Json; created_at: string };
+        Insert: { session_id: string; sender: string; message: string; metadata: Json; created_at: string };
+        Update: { message?: string; metadata?: Json };
+        Relationships: [];
+      };
+    };
+  };
+};
+const chatTrackingClient = supabase as SupabaseClient<ChatTrackingDatabase>;
 
 export interface LogChatMessageParams {
   sessionId: string;
@@ -18,7 +36,7 @@ export const trackChatMessage = async ({
   metadata = {},
 }: LogChatMessageParams): Promise<void> => {
   try {
-    const { error } = await supabase.from("chat_messages").insert({
+    const { error } = await chatTrackingClient.from("chat_messages").insert({
       session_id: sessionId,
       sender,
       message,

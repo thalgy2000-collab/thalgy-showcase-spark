@@ -1,0 +1,5 @@
+ALTER POLICY "Authenticated users can upload avatars" ON storage.objects TO authenticated WITH CHECK (bucket_id = 'avatars' AND owner_id = (select auth.uid()::text));
+ALTER POLICY "Users can update their avatars" ON storage.objects TO authenticated USING (bucket_id = 'avatars' AND owner_id = (select auth.uid()::text)) WITH CHECK (bucket_id = 'avatars' AND owner_id = (select auth.uid()::text));
+ALTER POLICY "Users can delete their avatars" ON storage.objects TO authenticated USING (bucket_id = 'avatars' AND owner_id = (select auth.uid()::text));
+ALTER POLICY "Authenticated users can upload experience images" ON storage.objects TO authenticated WITH CHECK (bucket_id = 'experience-images' AND owner_id = (select auth.uid()::text));
+ALTER POLICY "Users can delete experience images" ON storage.objects TO authenticated USING (bucket_id = 'experience-images' AND owner_id = (select auth.uid()::text));
