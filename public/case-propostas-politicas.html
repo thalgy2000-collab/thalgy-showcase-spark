@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Case Propostas Políticas com IA — Thalgy Lino</title>
-<meta name="description" content="Case do Propostas Políticas IA: motor RAG com guardrails estritos e dados oficiais do TSE para consulta imparcial de planos de governo.">
+<meta name="description" content="Case do Propostas Políticas IA: motor RAG com guardrails de 3 camadas, telas reais ao vivo, telemetria anônima e dados oficiais do TSE para consulta imparcial de planos de governo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
     --accent:#3A5A78;
     --accent-soft:#DCE6EC;
     --line:#D9DBD3;
-    --maxw:760px;
+    --maxw:880px;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -39,9 +39,9 @@
   }
   a{color:var(--accent);text-decoration:none;}
   a:hover{text-decoration:underline;}
-  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
   .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
-  p{margin:0 0 1.1em; color:var(--ink-soft); max-width:62ch;}
+  p{margin:0 0 1.1em; color:var(--ink-soft); max-width:66ch;}
 
   header{
     position:sticky; top:0; z-index:20;
@@ -67,8 +67,8 @@
     display:inline-block; font-size:.82rem; color:var(--accent);
     letter-spacing:.04em; text-transform:uppercase; margin-bottom:16px;
   }
-  .hero h1{font-size:clamp(2rem,4.5vw,3rem); max-width:18ch;}
-  .hero p.lede{font-size:1.1rem; max-width:52ch; color:var(--ink-soft);}
+  .hero h1{font-size:clamp(2rem,4.5vw,3rem); max-width:20ch;}
+  .hero p.lede{font-size:1.08rem; max-width:60ch; color:var(--ink-soft);}
 
   section{padding:56px 0; border-bottom:1px solid var(--line);}
   .section-label{
@@ -84,17 +84,384 @@
   }
   .tag.status{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
 
+  .metrics-strip{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:12px;
+    margin-top:24px;
+  }
+  .metric-box{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:14px 16px;
+  }
+  .metric-val{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1.45rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.1;
+    margin-bottom:4px;
+  }
+  .metric-lbl{
+    font-size:.78rem;
+    color:var(--ink-soft);
+    line-height:1.3;
+  }
+
   .summary{
     background:var(--paper-alt);
     border-left:3px solid var(--accent);
     padding:20px 22px;
-    margin:0 0 28px;
+    margin:0 0 24px;
   }
-  .summary p{margin:0; color:var(--ink-soft);}
+  .summary p{margin:0; color:var(--ink-soft); max-width:none;}
 
-  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+  /* Loop visual de 4 etapas */
+  .loop-strip{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:10px;
+    margin-top:24px;
+  }
+  .loop-step{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:14px 14px;
+    position:relative;
+  }
+  .loop-num{
+    display:inline-block;
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.05em;
+    color:var(--accent);
+    text-transform:uppercase;
+    margin-bottom:4px;
+  }
+  .loop-step strong{
+    display:block;
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:500;
+    font-size:1rem;
+    color:var(--ink);
+    margin-bottom:4px;
+  }
+  .loop-step span:not(.loop-num){
+    display:block;
+    font-size:.82rem;
+    color:var(--ink-soft);
+    line-height:1.35;
+  }
+
+  /* Subabas interativas de etapas */
+  .module-tablist{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:8px;
+    margin:24px 0 24px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:12px;
+  }
+  .module-tab{
+    appearance:none;
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:12px 14px;
+    text-align:left;
+    font-family:'IBM Plex Sans',-apple-system,sans-serif;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:border-color .18s ease, background .18s ease, color .18s ease;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .module-tab:hover{
+    border-color:var(--accent);
+    color:var(--ink);
+  }
+  .module-tab[aria-selected="true"]{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--paper);
+  }
+  .module-tab .tab-num{
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    opacity:.75;
+  }
+  .module-tab[aria-selected="true"] .tab-num{
+    color:var(--accent-soft);
+    opacity:1;
+  }
+  .module-tab .tab-name{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1rem;
+    font-weight:500;
+    line-height:1.2;
+  }
+  .module-tab .tab-sub{
+    font-size:.76rem;
+    opacity:.78;
+    line-height:1.25;
+  }
+
+  .module-panel{
+    display:none;
+    animation:panelFade .22s ease;
+  }
+  .module-panel.active{
+    display:block;
+  }
+  @keyframes panelFade{
+    from{opacity:0; transform:translateY(6px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .panel-header{
+    margin-bottom:20px;
+  }
+  .panel-header h3{
+    font-size:clamp(1.25rem,2.4vw,1.55rem);
+    margin-bottom:6px;
+  }
+  .panel-header p{
+    margin:0;
+    max-width:68ch;
+  }
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:20px 28px; margin-top:24px;}
+  .feature-card{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:16px 18px;
+  }
+  .feature-card h4{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1.02rem;
+    font-weight:500;
+    color:var(--ink);
+    margin:0 0 6px;
+  }
+  .feature-card p{
+    font-size:.92rem;
+    margin:0;
+    max-width:none;
+    line-height:1.55;
+  }
   .block h3{font-size:1.05rem; margin-bottom:.5em;}
   .block p{font-size:.96rem;}
+
+  .screens-stack{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+  .screen-figure{
+    margin:0;
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .screen-btn{
+    all:unset;
+    display:block;
+    width:100%;
+    cursor:zoom-in;
+    border-bottom:1px solid var(--line);
+    background:#0A0F0C;
+    position:relative;
+  }
+  .screen-btn img{
+    display:block;
+    width:100%;
+    height:auto;
+    transition:opacity .15s ease;
+  }
+  .screen-btn:hover img{opacity:.95;}
+  .screen-hint{
+    position:absolute;
+    right:12px;
+    bottom:12px;
+    background:rgba(18,20,26,.82);
+    color:#F6F7F5;
+    font-size:.74rem;
+    padding:4px 9px;
+    border-radius:2px;
+    border:1px solid rgba(255,255,255,.18);
+    pointer-events:none;
+  }
+  .screen-caption{
+    padding:14px 18px;
+  }
+  .screen-caption strong{
+    display:block;
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:500;
+    font-size:.98rem;
+    color:var(--ink);
+    margin-bottom:3px;
+  }
+  .screen-caption span{
+    display:block;
+    font-size:.88rem;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+
+  /* Lightbox Modal */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:rgba(18,20,26,.88);
+    backdrop-filter:blur(4px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease;
+  }
+  .lightbox.open{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .lightbox-close{
+    align-self:flex-end;
+    background:var(--paper);
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:6px 14px;
+    font-size:.88rem;
+    font-family:inherit;
+    cursor:pointer;
+    margin-bottom:12px;
+  }
+  .lightbox-img{
+    max-width:96vw;
+    max-height:82vh;
+    border:1px solid var(--line);
+    border-radius:2px;
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+    background:#0A0F0C;
+  }
+  .lightbox-caption{
+    color:var(--paper);
+    font-size:.9rem;
+    margin-top:12px;
+    text-align:center;
+    max-width:65ch;
+  }
+
+  /* Resultados reais anônimos */
+  .data-kpis{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:12px;
+    margin:24px 0 20px;
+  }
+  .kpi-box{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:14px 16px;
+  }
+  .kpi-val{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1.45rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.1;
+    margin-bottom:4px;
+  }
+  .kpi-lbl{
+    font-size:.82rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.25;
+    margin-bottom:2px;
+  }
+  .kpi-sub{
+    font-size:.76rem;
+    color:var(--ink-soft);
+    line-height:1.3;
+  }
+  .dist-card{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:20px 22px;
+    margin-top:18px;
+  }
+  .dist-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:16px;
+    flex-wrap:wrap;
+  }
+  .dist-head h3{
+    font-size:1.05rem;
+    margin:0;
+  }
+  .dist-head span{
+    font-size:.82rem;
+    color:var(--ink-soft);
+  }
+  .dist-rows{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px 28px;
+  }
+  .dist-row{
+    display:grid;
+    grid-template-columns:162px 1fr 78px;
+    align-items:center;
+    gap:10px;
+    font-size:.86rem;
+  }
+  .dist-name{
+    color:var(--ink);
+    font-weight:500;
+    white-space:nowrap;
+  }
+  .dist-track{
+    height:10px;
+    background:var(--line);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .dist-fill{
+    height:100%;
+    background:var(--accent);
+    border-radius:2px;
+  }
+  .dist-val{
+    text-align:right;
+    color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;
+    font-size:.82rem;
+    white-space:nowrap;
+  }
+  .data-note{
+    font-size:.84rem;
+    color:var(--ink-soft);
+    margin:18px 0 0;
+    max-width:none;
+    font-style:italic;
+  }
 
   .tech-list{
     list-style:none; padding:0; margin:0 0 1.2em;
@@ -109,7 +476,7 @@
 
   .quote{
     font-family:'Fraunces',serif; font-size:1.25rem; line-height:1.35;
-    color:var(--ink); margin:32px 0 16px; max-width:48ch;
+    color:var(--ink); margin:32px 0 8px; max-width:54ch;
   }
 
   .cta{
@@ -130,7 +497,12 @@
   }
   footer p{margin:0 0 .4em;}
 
-  @media (max-width:640px){
+  @media (max-width:720px){
+    .metrics-strip{grid-template-columns:1fr 1fr;}
+    .data-kpis{grid-template-columns:1fr 1fr;}
+    .dist-rows{grid-template-columns:1fr;}
+    .loop-strip{grid-template-columns:1fr 1fr;}
+    .module-tablist{grid-template-columns:1fr 1fr;}
     .grid-2{grid-template-columns:1fr;}
     .tech-list{grid-template-columns:1fr;}
   }
@@ -150,16 +522,34 @@
     <div class="wrap">
       <span class="eyebrow">Projeto de Estudo · RAG &amp; IA · 2026</span>
       <h1>Propostas Políticas IA <span style="color:var(--accent);">·</span> 2026</h1>
-      <p class="lede">Assistente de consulta factual e imparcial de planos de governo de candidatos à presidência, baseado exclusivamente nos documentos oficiais do TSE e protegido por guardrails estritos contra alucinações.</p>
+      <p class="lede">Assistente de consulta factual e imparcial de planos de governo de candidatos à Presidência, baseado exclusivamente nos documentos oficiais do TSE e protegido por guardrails de 3 camadas contra alucinações.</p>
       <div class="case-tags">
-        <span class="tag status">Projeto de estudo</span>
-        <span class="tag">RAG (Retrieval-Augmented Generation)</span>
-        <span class="tag">AI Guardrails</span>
+        <span class="tag status">POC ao vivo</span>
+        <span class="tag">RAG &amp; Busca Semântica</span>
+        <span class="tag">Guardrails 3 Camadas</span>
         <span class="tag">Claude &amp; Skills</span>
         <span class="tag">Dados Oficiais TSE</span>
         <span class="tag">Lovable</span>
         <span class="tag">Supabase</span>
         <span class="tag">Antigravity</span>
+      </div>
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <div class="metric-val">13 candidatos</div>
+          <div class="metric-lbl">Planos oficiais à Presidência (TSE)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">160 trechos</div>
+          <div class="metric-lbl">100% indexados com busca semântica</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">3 camadas</div>
+          <div class="metric-lbl">No Plano · Sem Detalhes · Não Consta</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">92 sessões</div>
+          <div class="metric-lbl">184 mensagens anônimas em produção</div>
+        </div>
       </div>
     </div>
   </section>
@@ -171,7 +561,180 @@
       <div class="summary">
         <p>Durante períodos eleitorais, o debate público é inundado por opiniões de redes sociais e desinformação. O objetivo do projeto foi dar ao cidadão um meio neutro, direto e confiável de ler o que cada candidato realmente registrou no TSE.</p>
       </div>
-      <p>Em vez de navegar em dezenas de páginas de PDFs densos arquivados na Justiça Eleitoral, o usuário pode interagir em linguagem natural: "O que o candidato X propõe para a saúde primária?" ou "Qual a meta registrada para energias renováveis?".</p>
+      <p>Em vez de navegar em dezenas de páginas de PDFs densos arquivados na Justiça Eleitoral, o usuário consulta em linguagem natural — e compara dois candidatos lado a lado no modo <strong>Face a Face</strong> — sempre com o trecho literal e a seção fonte do documento oficial.</p>
+      <div class="loop-strip">
+        <div class="loop-step">
+          <span class="loop-num">01 · Catálogo</span>
+          <strong>Selecionar</strong>
+          <span>13 candidatos à Presidência com busca por nome ou partido.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">02 · Chat RAG</span>
+          <strong>Consultar</strong>
+          <span>Perguntas em linguagem natural com trecho literal e seção fonte.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">03 · Guardrail</span>
+          <strong>Validar</strong>
+          <span>Sinaliza quando falta detalhe e bloqueia temas fora do documento.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">04 · Face a Face</span>
+          <strong>Comparar</strong>
+          <span>Dois planos lado a lado sobre o mesmo tema de forma neutra.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modulos">
+    <div class="wrap">
+      <span class="section-label">Fluxo do produto</span>
+      <h2>Explore as 4 etapas em telas reais</h2>
+      <p>Todas as capturas abaixo foram feitas diretamente da aplicação funcionando ao vivo (<a href="https://plan-chat-explorer.lovable.app/" target="_blank" rel="noopener">plan-chat-explorer.lovable.app</a>), com respostas reais consultando os documentos oficiais do TSE. Clique em qualquer imagem para ampliar.</p>
+
+      <div class="module-tablist" role="tablist" aria-label="Etapas do fluxo do Propostas Políticas IA">
+        <button type="button" class="module-tab" role="tab" aria-selected="true" aria-controls="tab-catalogo" data-target="tab-catalogo">
+          <span class="tab-num">01 · Entrada</span>
+          <span class="tab-name">Catálogo</span>
+          <span class="tab-sub">13 candidatos &amp; busca</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" aria-selected="false" aria-controls="tab-chat" data-target="tab-chat">
+          <span class="tab-num">02 · Consulta</span>
+          <span class="tab-name">Chat RAG</span>
+          <span class="tab-sub">Trecho literal &amp; fonte</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" aria-selected="false" aria-controls="tab-guardrail" data-target="tab-guardrail">
+          <span class="tab-num">03 · Segurança</span>
+          <span class="tab-name">Guardrails</span>
+          <span class="tab-sub">Bloqueio anti-alucinação</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" aria-selected="false" aria-controls="tab-comparador" data-target="tab-comparador">
+          <span class="tab-num">04 · Comparação</span>
+          <span class="tab-name">Face a Face</span>
+          <span class="tab-sub">Dois planos lado a lado</span>
+        </button>
+      </div>
+
+      <!-- Etapa 01 -->
+      <div id="tab-catalogo" class="module-panel active" role="tabpanel">
+        <div class="panel-header">
+          <h3>Catálogo dos candidatos &amp; acesso imediato</h3>
+          <p>Sem login e sem barreiras: o visitante escolhe qualquer um dos 13 candidatos à Presidência registrados no TSE, busca por nome ou partido e pode ir direto para o comparador Face a Face.</p>
+        </div>
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/propostas-politicas/propostas-catalogo.png" data-caption="Catálogo inicial do Propostas Políticas IA com busca por nome/partido e banner do comparador Face a Face — captura real ao vivo.">
+              <img src="/propostas-politicas/propostas-catalogo.png" alt="Tela inicial real do Propostas Políticas IA listando candidatos à Presidência e botão Face a Face" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Tela inicial do catálogo de candidatos (tela real)</strong>
+              <span>Interface de alto contraste inspirada em terminais de consulta documental, destacando busca instantânea, vice-presidente, número de urna e resumo dos eixos temáticos.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Zero cadastro para consultar</h4>
+            <p>Acesso público instantâneo aos 13 planos indexados, mantendo o uso 100% anônimo sem exigir nome, e-mail ou criação de conta.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Legenda clara dos 3 níveis</h4>
+            <p>Desde a entrada, o sistema educa o leitor sobre os selos <strong>NO PLANO</strong>, <strong>SEM DETALHES</strong> e <strong>NÃO CONSTA</strong> para transparência total.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etapa 02 -->
+      <div id="tab-chat" class="module-panel" role="tabpanel">
+        <div class="panel-header">
+          <h3>Chat RAG com trecho literal &amp; seção fonte</h3>
+          <p>Cada resposta exibe uma síntese fiel ao documento oficial, acompanhada da citação literal em destaque, do nome da seção fonte e de botões para compartilhar no WhatsApp.</p>
+        </div>
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/propostas-politicas/propostas-chat-plano.png" data-caption="Consulta real no Chat RAG (Lula · PT) exibindo selo ESTÁ NO PLANO OFICIAL, trecho literal oficial e seção fonte.">
+              <img src="/propostas-politicas/propostas-chat-plano.png" alt="Tela real do chat respondendo com selo Está no Plano Oficial, trecho literal do plano e seção fonte" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Consulta factual com trecho literal e fonte (tela real)</strong>
+              <span>Exemplo real da Camada 1 (<em>ESTÁ NO PLANO OFICIAL</em>): a IA sintetiza a proposta do documento, destaca o trecho literal em itálico e aponta a seção exata para verificação.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Citação verificável em segundos</h4>
+            <p>Toda resposta com menção no plano traz a citação literal separada da síntese e a seção original do PDF oficial registrado no TSE.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Sugestões &amp; compartilhamento fácil</h4>
+            <p>Perguntas sugeridas ajudam a iniciar a leitura sem página em branco, e cada resposta tem atalho direto para compartilhar com contexto.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etapa 03 -->
+      <div id="tab-guardrail" class="module-panel" role="tabpanel">
+        <div class="panel-header">
+          <h3>Guardrails ativos contra alucinação</h3>
+          <p>Quando o visitante pergunta algo fora do plano registrado, a Camada 3 entra em ação: recusa educadamente inventar propostas e deixa claro que o canal consulta apenas o documento oficial.</p>
+        </div>
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/propostas-politicas/propostas-guardrail.png" data-caption="Demonstração real do guardrail Camada 3 (NÃO CONSTA NO PLANO) com Ronaldo Caiado (PSD) bloqueando pergunta fora do escopo documental.">
+              <img src="/propostas-politicas/propostas-guardrail.png" alt="Tela real mostrando o guardrail NÃO CONSTA NO PLANO bloqueando pergunta sobre colonização de Marte" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Bloqueio transparente de pergunta fora do plano (tela real)</strong>
+              <span>Mesma conversa mostrando uma resposta oficial sobre segurança pública e, logo abaixo, o bloqueio <em>NÃO CONSTA NO PLANO</em> ao perguntar sobre "colonização de Marte".</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Aviso de escopo sempre visível</h4>
+            <p>Uma faixa fixa no topo do chat e no rodapé reforça que histórico de mandatos ou notícias externas ficam fora do escopo desta ferramenta.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Zero citações inventadas</h4>
+            <p>No banco de produção, 100% dos bloqueios da Camada 3 ocorreram sem vínculo de fonte falsa — garantindo honestidade diante de lacunas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etapa 04 -->
+      <div id="tab-comparador" class="module-panel" role="tabpanel">
+        <div class="panel-header">
+          <h3>Face a Face: dois planos lado a lado</h3>
+          <p>Para facilitar a comparação imparcial, o modo Face a Face dispara a mesma pergunta para dois candidatos simultaneamente, com temas rápidos e botão para inverter posições.</p>
+        </div>
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/propostas-politicas/propostas-comparador.png" data-caption="Comparador Face a Face colocando Pablo Marçal (PRTB) e Samara (UP) lado a lado sobre Economia &amp; Impostos — captura real ao vivo.">
+              <img src="/propostas-politicas/propostas-comparador.png" alt="Tela real do comparador Face a Face exibindo Pablo Marçal e Samara lado a lado sobre Economia e Impostos" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Comparador direto de propostas (tela real)</strong>
+              <span>Dois candidatos lado a lado com respostas oficiais (<em>ESTÁ NO PLANO OFICIAL</em>), trechos literais, 6 temas rápidos e atalho para o chat individual de cada um.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Mesma pergunta, duas fontes oficiais</h4>
+            <p>Garante simetria na comparação: ambos os lados recebem exatamente o mesmo enunciado e respondem sob as mesmas regras de guardrail.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Temas rápidos &amp; troca em 1 clique</h4>
+            <p>Pílulas temáticas prontas aceleram a exploração, e o botão central inverte os candidatos mantendo a pergunta preenchida.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -179,7 +742,7 @@
     <div class="wrap">
       <span class="section-label">O desafio crítico</span>
       <h2>Mitigar alucinações e viés político</h2>
-      <p>Num tema sensível como eleições, uma resposta incorreta ou 'inventada' por uma LLM destrói totalmente o propósito da solução. O grande foco foi a blindagem do modelo através de guardrails arquiteturais.</p>
+      <p>Num tema sensível como eleições, uma resposta incorreta ou "inventada" por uma IA destrói totalmente o propósito da solução. O grande foco foi a blindagem do modelo através de regras claras em 3 camadas.</p>
       <div class="grid-2">
         <div class="block">
           <h3>Guardrails estruturados com Claude</h3>
@@ -187,32 +750,154 @@
         </div>
         <div class="block">
           <h3>Fonte única da verdade (TSE)</h3>
-          <p>O modelo só responde se o fato estiver explicitamente indexado no plano de governo registrado. Se não constar, a IA declara a ausência do dado com total transparência.</p>
+          <p>O modelo só responde se o fato estiver explicitamente indexado no plano de governo registrado. Se não constar, declara a ausência do dado com total transparência.</p>
         </div>
         <div class="block">
-          <h3>Chunking semântico &amp; metadados</h3>
-          <p>Divisão dos documentos respeitando eixos temáticos (educação, economia, segurança) com metadados de rastreabilidade (página, tópico e seção).</p>
+          <h3>Separação temática &amp; rastreabilidade</h3>
+          <p>Divisão dos documentos respeitando eixos temáticos (economia, segurança, saúde, educação) com metadados de página, seção e nível de detalhamento.</p>
         </div>
         <div class="block">
           <h3>Citação obrigatória de fontes</h3>
-          <p>Toda resposta gerada aponta o trecho e a referência documental original, permitindo que o usuário verifique e audite a informação em segundos.</p>
+          <p>Toda resposta gerada aponta o trecho literal e a referência documental original, permitindo que o usuário verifique e audite a informação em segundos.</p>
         </div>
       </div>
       <p class="quote">“Em IA aplicada a dados públicos, criatividade é risco: o valor está na fidelidade documental, neutralidade e rastreabilidade total.”</p>
     </div>
   </section>
 
+  <section id="resultados">
+    <div class="wrap">
+      <span class="section-label">Dados reais (anônimos) · Telemetria da base &amp; dos guardrails</span>
+      <h2>Resultados reais de uso &amp; eficiência dos guardrails</h2>
+      <p>Telemetria consolidada e 100% anônima direto da base de produção do Supabase (30/08 a 10/09/2026). Como o app não coleta nome nem e-mail, os registros representam exclusivamente interações e desempenho documental.</p>
+
+      <div class="data-kpis">
+        <div class="kpi-box">
+          <div class="kpi-val">92</div>
+          <div class="kpi-lbl">Sessões anônimas</div>
+          <div class="kpi-sub">64 ativas com perguntas · pico 46/dia</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">184</div>
+          <div class="kpi-lbl">Mensagens trocadas</div>
+          <div class="kpi-sub">92 perguntas &amp; 92 respostas · 12/13 cand.</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">89,2%</div>
+          <div class="kpi-lbl">Trecho oficial citado</div>
+          <div class="kpi-sub">66 de 74 respostas sobre o plano</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">71,9%</div>
+          <div class="kpi-lbl">Trechos genéricos no TSE</div>
+          <div class="kpi-sub">115 genéricos vs. 45 detalhados</div>
+        </div>
+      </div>
+
+      <div class="dist-card">
+        <div class="dist-head">
+          <h3>Comportamento real dos Guardrails</h3>
+          <span>n = 92 respostas anônimas</span>
+        </div>
+        <div class="dist-rows">
+          <div class="dist-row">
+            <span class="dist-name">Camada 1 · No Plano</span>
+            <div class="dist-track"><div class="dist-fill" style="width:63.0%;"></div></div>
+            <span class="dist-val">58 (63,0%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Camada 3 · Não Consta</span>
+            <div class="dist-track"><div class="dist-fill" style="width:19.6%;"></div></div>
+            <span class="dist-val">18 (19,6%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Camada 2 · Sem Detalhes</span>
+            <div class="dist-track"><div class="dist-fill" style="width:17.4%;"></div></div>
+            <span class="dist-val">16 (17,4%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Citação direta (C1+C2)</span>
+            <div class="dist-track"><div class="dist-fill" style="width:89.2%;"></div></div>
+            <span class="dist-val">66 (89,2%)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dist-card">
+        <div class="dist-head">
+          <h3>Cobertura temática da base indexada (Top 8)</h3>
+          <span>17 temas · 58 seções · 160 trechos</span>
+        </div>
+        <div class="dist-rows">
+          <div class="dist-row">
+            <span class="dist-name">Economia &amp; Finanças</span>
+            <div class="dist-track"><div class="dist-fill" style="width:100%;"></div></div>
+            <span class="dist-val">22 (13,8%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Segurança Pública</span>
+            <div class="dist-track"><div class="dist-fill" style="width:90.9%;"></div></div>
+            <span class="dist-val">20 (12,5%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Trabalho &amp; Renda</span>
+            <div class="dist-track"><div class="dist-fill" style="width:81.8%;"></div></div>
+            <span class="dist-val">18 (11,3%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Saúde</span>
+            <div class="dist-track"><div class="dist-fill" style="width:77.3%;"></div></div>
+            <span class="dist-val">17 (10,6%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Educação</span>
+            <div class="dist-track"><div class="dist-fill" style="width:63.6%;"></div></div>
+            <span class="dist-val">14 (8,8%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Agricultura &amp; Agro</span>
+            <div class="dist-track"><div class="dist-fill" style="width:54.5%;"></div></div>
+            <span class="dist-val">12 (7,5%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Direitos Humanos</span>
+            <div class="dist-track"><div class="dist-fill" style="width:50.0%;"></div></div>
+            <span class="dist-val">11 (6,9%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Reforma Política</span>
+            <div class="dist-track"><div class="dist-fill" style="width:40.9%;"></div></div>
+            <span class="dist-val">9 (5,6%)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="feature-card">
+          <h4>Guardrails testados em produção real</h4>
+          <p>Em 19,6% das perguntas (18 de 92), o assunto não constava nos planos registrados e a IA acionou o bloqueio <strong>NÃO CONSTA</strong> sem inventar respostas (0 citações falsas). Em 17,4% (16 respostas), sinalizou <strong>MENCIONADO SEM DETALHES</strong> vinculando 100% delas ao trecho original.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Achado sobre os planos oficiais (71,9% genéricos)</h4>
+          <p>A classificação dos 160 trechos indexados (58 seções, 100% vetorizados) revelou que 115 (71,9%) são declarações amplas e apenas 45 (28,1%) trazem metas ou execução detalhada — justificando o selo de transparência <strong>SEM DETALHES</strong>.</p>
+        </div>
+      </div>
+
+      <p class="data-note">Nota metodológica: todos os dados foram consolidados de forma 100% anônima diretamente da base de produção do Supabase (o aplicativo não coleta nome nem e-mail dos visitantes). Os números refletem o período real de uso anterior às capturas de tela deste portfólio.</p>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
-      <span class="section-label">Tecnologias</span>
-      <h2>Arquitetura &amp; ferramentas</h2>
+      <span class="section-label">Ferramentas</span>
+      <h2>Base tecnológica do Propostas Políticas IA</h2>
       <ul class="tech-list">
-        <li>Claude (Engenharia de Guardrails &amp; Skills)</li>
-        <li>RAG (Retrieval-Augmented Generation)</li>
-        <li>Lovable (Desenvolvimento de interface rápida)</li>
-        <li>Antigravity IDE (Pair programming &amp; orquestração)</li>
-        <li>Supabase (Armazenamento e vetores)</li>
-        <li>Base documental oficial do TSE</li>
+        <li>Regras de Segurança e Contexto (Claude) — modelagem dos guardrails de 3 camadas para impedir invenções ou viés</li>
+        <li>Busca Inteligente nos Planos (RAG) — pesquisa direta nos 160 trechos oficiais antes de gerar qualquer resposta</li>
+        <li>Interface Web &amp; Comparador (Lovable) — catálogo dos 13 candidatos, chat individual e tela Face a Face</li>
+        <li>Construção Assistida por IA (Antigravity) — estruturação do fluxo, padronização dos dados e ajustes rápidos</li>
+        <li>Banco de Dados &amp; Busca Semântica (Supabase) — armazenamento dos planos, vetores de busca e histórico anônimo</li>
+        <li>Fonte Oficial (TSE) — planos de governo registrados usados como única fonte de verdade do sistema</li>
       </ul>
     </div>
   </section>
@@ -224,15 +909,15 @@
       <div class="grid-2">
         <div class="block">
           <h3>Skills dedicadas como Guardrails</h3>
-          <p>Estruturar o conhecimento em skills bem delimitadas provou ser muito mais eficaz contra jailbreaks e desvios do que apenas prompts genéricos.</p>
+          <p>Estruturar o conhecimento em regras bem delimitadas provou ser muito mais eficaz contra desvios e respostas inventadas do que apenas prompts genéricos.</p>
         </div>
         <div class="block">
           <h3>Auditoria e transparência</h3>
-          <p>Usuários confiam muito mais na IA quando ela inclui a citação exata de onde extraiu o trecho do que quando apenas sintetiza o texto.</p>
+          <p>Usuários confiam muito mais na IA quando ela inclui o trecho literal exato e sinaliza com clareza quando falta detalhe no documento original.</p>
         </div>
         <div class="block">
           <h3>Velocidade do ciclo de prototipagem</h3>
-          <p>A combinação de Lovable + Antigravity acelerou o desenvolvimento da prova de conceito, permitindo focar a energia no comportamento da IA.</p>
+          <p>A combinação de Lovable + Antigravity acelerou o desenvolvimento da prova de conceito, permitindo focar energia no comportamento real da IA.</p>
         </div>
         <div class="block">
           <h3>Impacto cívico da tecnologia</h3>
@@ -246,7 +931,7 @@
     <div class="wrap">
       <span class="section-label">Acesso</span>
       <h2>Explore a POC de Propostas Políticas</h2>
-      <p>A prova de conceito está online para demonstrar a consulta interativa e a disciplina dos guardrails de contexto.</p>
+      <p>A prova de conceito está online para você testar o chat individual, os guardrails de 3 camadas e o comparador Face a Face.</p>
       <a class="cta primary" href="https://plan-chat-explorer.lovable.app/" target="_blank" rel="noopener">Acessar Plan Chat Explorer ↗</a>
       <a class="cta" href="/">← Voltar ao portfólio</a>
     </div>
@@ -258,6 +943,81 @@
     <p>Thalgy de Oliveira Lino · 2026</p>
   </div>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da tela real">
+  <button type="button" class="lightbox-close" id="lightboxClose">Fechar ✕</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+  (function(){
+    // Controle acessível das subabas das etapas
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.module-tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.module-panel'));
+
+    function activateTab(tab){
+      var targetId = tab.getAttribute('data-target');
+      tabs.forEach(function(t){
+        var isCurrent = t === tab;
+        t.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        t.tabIndex = isCurrent ? 0 : -1;
+      });
+      panels.forEach(function(p){
+        if (p.id === targetId) p.classList.add('active');
+        else p.classList.remove('active');
+      });
+    }
+
+    tabs.forEach(function(tab, idx){
+      tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      tab.addEventListener('click', function(){ activateTab(tab); });
+      tab.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowRight'){
+          e.preventDefault();
+          var next = tabs[(idx + 1) % tabs.length];
+          next.focus();
+          activateTab(next);
+        } else if (e.key === 'ArrowLeft'){
+          e.preventDefault();
+          var prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          activateTab(prev);
+        }
+      });
+    });
+
+    // Lightbox modal para ampliar qualquer tela
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lightboxImg');
+    var lbCap = document.getElementById('lightboxCaption');
+    var lbClose = document.getElementById('lightboxClose');
+    var btns = document.querySelectorAll('.screen-btn');
+
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var src = btn.getAttribute('data-full');
+        var cap = btn.getAttribute('data-caption') || '';
+        lbImg.src = src;
+        lbImg.alt = cap;
+        lbCap.textContent = cap;
+        lb.classList.add('open');
+      });
+    });
+
+    function closeLb(){
+      lb.classList.remove('open');
+      lbImg.src = '';
+    }
+    lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', function(e){
+      if (e.target === lb) closeLb();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+    });
+  })();
+</script>
 
 </body>
 </html>

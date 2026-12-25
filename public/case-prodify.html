@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Case Prodify — Thalgy Lino</title>
-<meta name="description" content="Case completo do Prodify: ecossistema integrado de gestão de produto (Discovery, OKRs, RICE, Backlog e Sprints) e a decisão estratégica de validação de modelo de negócio.">
+<meta name="description" content="Case completo do Prodify: ecossistema integrado de gestão de produto (Discovery &amp; OST, OKRs, RICE e Sprints) com 4 módulos interativos e a decisão estratégica de validação de modelo de negócio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
     --accent:#3A5A78;
     --accent-soft:#DCE6EC;
     --line:#D9DBD3;
-    --maxw:760px;
+    --maxw:840px;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -39,9 +39,9 @@
   }
   a{color:var(--accent);text-decoration:none;}
   a:hover{text-decoration:underline;}
-  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
   .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
-  p{margin:0 0 1.1em; color:var(--ink-soft); max-width:62ch;}
+  p{margin:0 0 1.1em; color:var(--ink-soft); max-width:66ch;}
 
   header{
     position:sticky; top:0; z-index:20;
@@ -67,8 +67,8 @@
     display:inline-block; font-size:.82rem; color:var(--accent);
     letter-spacing:.04em; text-transform:uppercase; margin-bottom:16px;
   }
-  .hero h1{font-size:clamp(2rem,4.5vw,3rem); max-width:18ch;}
-  .hero p.lede{font-size:1.1rem; max-width:52ch; color:var(--ink-soft);}
+  .hero h1{font-size:clamp(2rem,4.5vw,3rem); max-width:20ch;}
+  .hero p.lede{font-size:1.08rem; max-width:60ch; color:var(--ink-soft);}
 
   section{padding:56px 0; border-bottom:1px solid var(--line);}
   .section-label{
@@ -84,17 +84,384 @@
   }
   .tag.status{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
 
+  .metrics-strip{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:12px;
+    margin-top:24px;
+  }
+  .metric-box{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:14px 16px;
+  }
+  .metric-val{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1.45rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.1;
+    margin-bottom:4px;
+  }
+  .metric-lbl{
+    font-size:.78rem;
+    color:var(--ink-soft);
+    line-height:1.3;
+  }
+
   .summary{
     background:var(--paper-alt);
     border-left:3px solid var(--accent);
     padding:20px 22px;
-    margin:0 0 28px;
+    margin:0 0 24px;
   }
-  .summary p{margin:0; color:var(--ink-soft);}
+  .summary p{margin:0; color:var(--ink-soft); max-width:none;}
 
-  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+  /* Loop visual de 4 etapas */
+  .loop-strip{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:10px;
+    margin-top:24px;
+  }
+  .loop-step{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:14px 14px;
+    position:relative;
+  }
+  .loop-num{
+    display:inline-block;
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.05em;
+    color:var(--accent);
+    text-transform:uppercase;
+    margin-bottom:4px;
+  }
+  .loop-step strong{
+    display:block;
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:500;
+    font-size:1rem;
+    color:var(--ink);
+    margin-bottom:4px;
+  }
+  .loop-step span:not(.loop-num){
+    display:block;
+    font-size:.82rem;
+    color:var(--ink-soft);
+    line-height:1.35;
+  }
+
+  /* Subabas interativas de módulos */
+  .module-tablist{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:8px;
+    margin:24px 0 24px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:12px;
+  }
+  .module-tab{
+    appearance:none;
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:12px 14px;
+    text-align:left;
+    font-family:'IBM Plex Sans',-apple-system,sans-serif;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:border-color .18s ease, background .18s ease, color .18s ease;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .module-tab:hover{
+    border-color:var(--accent);
+    color:var(--ink);
+  }
+  .module-tab[aria-selected="true"]{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--paper);
+  }
+  .module-tab .tab-num{
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    opacity:.75;
+  }
+  .module-tab[aria-selected="true"] .tab-num{
+    color:var(--accent-soft);
+    opacity:1;
+  }
+  .module-tab .tab-name{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1rem;
+    font-weight:500;
+    line-height:1.2;
+  }
+  .module-tab .tab-sub{
+    font-size:.76rem;
+    opacity:.78;
+    line-height:1.25;
+  }
+
+  .module-panel{
+    display:none;
+    animation:panelFade .22s ease;
+  }
+  .module-panel.active{
+    display:block;
+  }
+  @keyframes panelFade{
+    from{opacity:0; transform:translateY(6px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .panel-header{
+    margin-bottom:20px;
+  }
+  .panel-header h3{
+    font-size:clamp(1.25rem,2.4vw,1.55rem);
+    margin-bottom:6px;
+  }
+  .panel-header p{
+    margin:0;
+    max-width:68ch;
+  }
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:20px 28px; margin-top:24px;}
+  .feature-card{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:16px 18px;
+  }
+  .feature-card h4{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1.02rem;
+    font-weight:500;
+    color:var(--ink);
+    margin:0 0 6px;
+  }
+  .feature-card p{
+    font-size:.92rem;
+    margin:0;
+    max-width:none;
+    line-height:1.55;
+  }
   .block h3{font-size:1.05rem; margin-bottom:.5em;}
   .block p{font-size:.96rem;}
+
+  .screens-stack{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+  .screen-figure{
+    margin:0;
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .screen-btn{
+    all:unset;
+    display:block;
+    width:100%;
+    cursor:zoom-in;
+    border-bottom:1px solid var(--line);
+    background:#F1F3F7;
+    position:relative;
+  }
+  .screen-btn img{
+    display:block;
+    width:100%;
+    height:auto;
+    transition:opacity .15s ease;
+  }
+  .screen-btn:hover img{opacity:.95;}
+  .screen-hint{
+    position:absolute;
+    right:12px;
+    bottom:12px;
+    background:rgba(18,20,26,.78);
+    color:#F6F7F5;
+    font-size:.74rem;
+    padding:4px 9px;
+    border-radius:2px;
+    border:1px solid rgba(255,255,255,.18);
+    pointer-events:none;
+  }
+  .screen-caption{
+    padding:14px 18px;
+  }
+  .screen-caption strong{
+    display:block;
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:500;
+    font-size:.98rem;
+    color:var(--ink);
+    margin-bottom:3px;
+  }
+  .screen-caption span{
+    display:block;
+    font-size:.88rem;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+
+  /* Lightbox Modal */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:rgba(18,20,26,.88);
+    backdrop-filter:blur(4px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease;
+  }
+  .lightbox.open{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .lightbox-close{
+    align-self:flex-end;
+    background:var(--paper);
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:6px 14px;
+    font-size:.88rem;
+    font-family:inherit;
+    cursor:pointer;
+    margin-bottom:12px;
+  }
+  .lightbox-img{
+    max-width:96vw;
+    max-height:82vh;
+    border:1px solid var(--line);
+    border-radius:2px;
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+    background:#fff;
+  }
+  .lightbox-caption{
+    color:var(--paper);
+    font-size:.9rem;
+    margin-top:12px;
+    text-align:center;
+    max-width:65ch;
+  }
+
+  /* Resultados reais anônimos */
+  .data-kpis{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:12px;
+    margin:24px 0 20px;
+  }
+  .kpi-box{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:14px 16px;
+  }
+  .kpi-val{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1.45rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.1;
+    margin-bottom:4px;
+  }
+  .kpi-lbl{
+    font-size:.82rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.25;
+    margin-bottom:2px;
+  }
+  .kpi-sub{
+    font-size:.76rem;
+    color:var(--ink-soft);
+    line-height:1.3;
+  }
+  .dist-card{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:20px 22px;
+    margin-top:20px;
+  }
+  .dist-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:16px;
+    flex-wrap:wrap;
+  }
+  .dist-head h3{
+    font-size:1.05rem;
+    margin:0;
+  }
+  .dist-head span{
+    font-size:.82rem;
+    color:var(--ink-soft);
+  }
+  .dist-rows{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px 28px;
+  }
+  .dist-row{
+    display:grid;
+    grid-template-columns:136px 1fr 74px;
+    align-items:center;
+    gap:10px;
+    font-size:.86rem;
+  }
+  .dist-name{
+    color:var(--ink);
+    font-weight:500;
+    white-space:nowrap;
+  }
+  .dist-track{
+    height:10px;
+    background:var(--line);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .dist-fill{
+    height:100%;
+    background:var(--accent);
+    border-radius:2px;
+  }
+  .dist-val{
+    text-align:right;
+    color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;
+    font-size:.82rem;
+    white-space:nowrap;
+  }
+  .data-note{
+    font-size:.84rem;
+    color:var(--ink-soft);
+    margin:18px 0 0;
+    max-width:none;
+    font-style:italic;
+  }
 
   .tech-list{
     list-style:none; padding:0; margin:0 0 1.2em;
@@ -109,7 +476,7 @@
 
   .quote{
     font-family:'Fraunces',serif; font-size:1.25rem; line-height:1.35;
-    color:var(--ink); margin:32px 0 16px; max-width:48ch;
+    color:var(--ink); margin:32px 0 8px; max-width:52ch;
   }
 
   .cta{
@@ -130,7 +497,12 @@
   }
   footer p{margin:0 0 .4em;}
 
-  @media (max-width:640px){
+  @media (max-width:720px){
+    .metrics-strip{grid-template-columns:1fr 1fr;}
+    .data-kpis{grid-template-columns:1fr 1fr;}
+    .dist-rows{grid-template-columns:1fr;}
+    .loop-strip{grid-template-columns:1fr 1fr;}
+    .module-tablist{grid-template-columns:1fr 1fr;}
     .grid-2{grid-template-columns:1fr;}
     .tech-list{grid-template-columns:1fr;}
   }
@@ -161,6 +533,25 @@
         <span class="tag">Automação de Sprints por E-mail</span>
         <span class="tag">React &amp; Supabase</span>
       </div>
+
+      <div class="metrics-strip" aria-label="Destaques estruturais do Prodify">
+        <div class="metric-box">
+          <div class="metric-val">4</div>
+          <div class="metric-lbl">Módulos conectados (Discovery, OKRs, RICE e Sprints)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">OST → PRD</div>
+          <div class="metric-lbl">Fluxo guiado da estratégia até a entrega ágil</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">IA Contextual</div>
+          <div class="metric-lbl">Apoio em KRs, calibragem RICE e critérios de aceite</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">BRT Auto</div>
+          <div class="metric-lbl">Digest automático de Sprints por e-mail (Seg–Dom)</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -171,95 +562,341 @@
       <div class="summary">
         <p>A dor real não era tecnológica, mas cognitiva: o processo de produto ficava disperso entre frameworks num caderno, OKRs em planilhas, ideias no Notion, backlog no Trello e sprints no Jira. Perdia-se o fio condutor entre a estratégia ("por que construir") e o delivery ("o que entregar").</p>
       </div>
-      <p>Ferramentas corporativas como Productboard e Jira são projetadas para times grandes que já dominam processos maduros, além de custarem caro. Por outro lado, ferramentas genéricas como Notion e planilhas são flexíveis demais: sem um fluxo guiado, o raciocínio vira desorganização e a transição de <em>Discovery → Priorização → Roadmap → Delivery</em> nunca ocorria de forma contínua.</p>
+      <p>Ferramentas corporativas como Productboard e Jira são projetadas para times grandes que já dominam processos maduros, além de custarem caro. Por outro lado, ferramentas genéricas como Notion e planilhas são flexíveis demais: sem um fluxo guiado, o raciocínio vira desorganização e a transição contínua de produto acabava quebrada.</p>
+
+      <div class="loop-strip" aria-label="Fluxo integrado do Prodify">
+        <div class="loop-step">
+          <span class="loop-num">01 · Discovery</span>
+          <strong>Mapear</strong>
+          <span>Árvore de oportunidades (OST), SWOT e benchmarking ligados ao outcome.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">02 · OKRs</span>
+          <strong>Alinhar</strong>
+          <span>Objetivos e Key Results trimestrais com apoio de IA e leitura de documentos.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">03 · RICE</span>
+          <strong>Priorizar</strong>
+          <span>Score objetivo com justificativa de impacto e confiança ligada ao Roadmap.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">04 · Sprints</span>
+          <strong>Entregar</strong>
+          <span>Kanban, critérios de aceite, Google Calendar e avisos por e-mail.</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section>
+  <section id="modulos">
     <div class="wrap">
-      <span class="section-label">A solução construída</span>
-      <h2>Um fluxo integrado de ponta a ponta</h2>
-      <div class="grid-2">
-        <div class="block">
-          <h3>Discovery Contínuo &amp; OST</h3>
-          <p>Implementação nativa da <strong>Opportunity Solution Tree</strong> (Teresa Torres): estruturação visual de <em>Outcomes → Oportunidades → Soluções → Experimentos</em>, integrada a matriz SWOT e Benchmarking Competitivo.</p>
+      <span class="section-label">Arquitetura por Módulos</span>
+      <h2>Explore cada aba do Prodify</h2>
+      <p>Navegue pelas 4 subabas abaixo para visualizar telas ilustrativas e conhecer como cada módulo se conecta no ciclo de produto. Clique em qualquer imagem para ampliar.</p>
+
+      <div class="module-tablist" role="tablist" aria-label="Módulos do Prodify">
+        <button type="button" class="module-tab" role="tab" id="tab-discovery" aria-selected="true" aria-controls="panel-discovery" data-target="panel-discovery">
+          <span class="tab-num">Módulo 01</span>
+          <span class="tab-name">Discovery &amp; OST</span>
+          <span class="tab-sub">Árvore de oportunidades</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" id="tab-okrs" aria-selected="false" aria-controls="panel-okrs" data-target="panel-okrs">
+          <span class="tab-num">Módulo 02</span>
+          <span class="tab-name">Estratégia &amp; OKRs</span>
+          <span class="tab-sub">Objetivos &amp; KRs com IA</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" id="tab-rice" aria-selected="false" aria-controls="panel-rice" data-target="panel-rice">
+          <span class="tab-num">Módulo 03</span>
+          <span class="tab-name">Priorização RICE</span>
+          <span class="tab-sub">Score &amp; Roadmap</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" id="tab-sprints" aria-selected="false" aria-controls="panel-sprints" data-target="panel-sprints">
+          <span class="tab-num">Módulo 04</span>
+          <span class="tab-name">Sprints &amp; E-mail</span>
+          <span class="tab-sub">Kanban, PRD &amp; Digest</span>
+        </button>
+      </div>
+
+      <!-- PANEL 01: DISCOVERY & OST -->
+      <div class="module-panel active" role="tabpanel" id="panel-discovery" aria-labelledby="tab-discovery">
+        <div class="panel-header">
+          <h3>Discovery Contínuo &amp; Opportunity Solution Tree</h3>
+          <p>Estruture o raciocínio visual de produto conectando o resultado esperado às dores reais dos usuários, soluções candidatas e experimentos — antes de escrever uma única linha de código.</p>
         </div>
-        <div class="block">
+
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/prodify/prodify-discovery.png" data-caption="Prodify · Discovery &amp; Opportunity Solution Tree — Tela ilustrativa com dados fictícios de demonstração.">
+              <img src="/prodify/prodify-discovery.png" alt="Tela ilustrativa do módulo Discovery e Opportunity Solution Tree do Prodify">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Discovery &amp; OST (tela ilustrativa)</strong>
+              <span>Organiza <em>Outcome → Oportunidades → Soluções → Experimentos</em> com status claros e conexão direta com o backlog. <em>Dados fictícios de demonstração.</em></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Árvore de Oportunidades (OST)</h4>
+            <p>Implementação nativa do modelo de Teresa Torres para evitar pular direto para soluções sem evidência.</p>
+          </div>
+          <div class="feature-card">
+            <h4>SWOT &amp; Benchmarking Integrados</h4>
+            <p>Ferramentas complementares no mesmo módulo para analisar concorrentes e contexto estratégico sem trocar de app.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Pesquisas &amp; Evidências Ligadas</h4>
+            <p>Cada oportunidade carrega notas e registros de uso para embasar decisões futuras de priorização.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Passagem Direta para o Backlog</h4>
+            <p>Soluções validadas seguem para a fila de priorização RICE mantendo o vínculo com a dor original.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 02: ESTRATÉGIA & OKRs -->
+      <div class="module-panel" role="tabpanel" id="panel-okrs" aria-labelledby="tab-okrs">
+        <div class="panel-header">
           <h3>Estratégia &amp; OKRs Inteligentes</h3>
-          <p>Gestão hierárquica de Objetivos e Key Results por trimestre, com assistente de IA para sugerir indicadores, ajuste manual ou automático de progresso e extrator de OKRs a partir de documentos (PDF/Docx).</p>
+          <p>Centralize Objetivos e Key Results por trimestre, acompanhe o progresso em tempo real e use IA contextual para estruturar indicadores mensuráveis a partir da estratégia ou de documentos.</p>
         </div>
-        <div class="block">
-          <h3>Priorização RICE com IA</h3>
-          <p>Calculadora dinâmica de score <strong>RICE</strong> (Reach, Impact, Confidence, Effort) com sugestões fundamentadas por IA para justificar e calibrar notas de impacto e confiança.</p>
+
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/prodify/prodify-okrs.png" data-caption="Prodify · Estratégia &amp; OKRs com assistente de IA — Tela ilustrativa com dados fictícios de demonstração.">
+              <img src="/prodify/prodify-okrs.png" alt="Tela ilustrativa do módulo de OKRs do Prodify com barras de progresso e assistente de IA" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>OKRs Trimestrais &amp; Assistente de IA (tela ilustrativa)</strong>
+              <span>Acompanhamento hierárquico de progresso com sugestões de KRs e importação de metas via PDF ou Docx. <em>Dados fictícios de demonstração.</em></span>
+            </figcaption>
+          </figure>
         </div>
-        <div class="block">
-          <h3>Delivery, Sprints &amp; PRD</h3>
-          <p>Kanban ágil de Sprints conectado aos épicos do roadmap, histórico de velocidade, gerador de PRD, sincronização com Google Calendar e automação de avisos de tarefas por e-mail.</p>
+
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Hierarquia Objetivo → Key Results</h4>
+            <p>Visualização clara do avanço geral do trimestre e de cada indicador individual com status por cor.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Assistente de IA para KRs</h4>
+            <p>Sugere indicadores mensuráveis alinhados às oportunidades mapeadas no módulo de Discovery.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Importador de PDF / Docx</h4>
+            <p>Extrai objetivos e metas de documentos existentes para acelerar o início do ciclo trimestral.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Progresso Manual ou Automático</h4>
+            <p>Flexibilidade para atualizar valores rapidamente no dia a dia ou conectar métricas no banco de dados.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 03: PRIORIZAÇÃO RICE -->
+      <div class="module-panel" role="tabpanel" id="panel-rice" aria-labelledby="tab-rice">
+        <div class="panel-header">
+          <h3>Priorização RICE &amp; Roadmap</h3>
+          <p>Transforme listas de ideias em decisões defensáveis usando a fórmula <code>(Reach × Impact × Confidence) ÷ Effort</code> com apoio de IA para calibrar justificativas e enviar direto para o Roadmap.</p>
+        </div>
+
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/prodify/prodify-rice.png" data-caption="Prodify · Priorização RICE &amp; Calibragem com IA — Tela ilustrativa com dados fictícios de demonstração.">
+              <img src="/prodify/prodify-rice.png" alt="Tela ilustrativa da tabela de priorização RICE do Prodify com painel de calibragem por IA" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Ranking RICE &amp; Calibragem com IA (tela ilustrativa)</strong>
+              <span>Ordenação automática das iniciativas por score, esforço total estimado e alocação no horizonte do Roadmap. <em>Dados fictícios de demonstração.</em></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Calculadora Dinâmica RICE</h4>
+            <p>Atualiza o ranking em tempo real ao ajustar alcance, impacto, confiança e esforço de cada iniciativa.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Calibragem Assistida por IA</h4>
+            <p>Propõe notas e justificativas para impacto e confiança com base no contexto das oportunidades ligadas.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Horizonte Agora / Próxima / Depois</h4>
+            <p>Envia itens priorizados diretamente para o Roadmap visual, equilibrando esforço e capacidade do trimestre.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Ponte para PRDs e Backlog</h4>
+            <p>Iniciativas aprovadas podem gerar um PRD inicial e seguir para execução mantendo o histórico da decisão.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 04: SPRINTS & E-MAIL -->
+      <div class="module-panel" role="tabpanel" id="panel-sprints" aria-labelledby="tab-sprints">
+        <div class="panel-header">
+          <h3>Delivery, Sprints &amp; Digest Automático por E-mail</h3>
+          <p>Planejar a sprint não garante execução se o usuário esquecer de abrir a ferramenta. Este módulo une Kanban ágil, Google Calendar e lembretes automáticos por e-mail (<code>Supabase Edge Function + pg_cron + Resend</code>).</p>
+        </div>
+
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/prodify/prodify-sprints.png" data-caption="Prodify · Sprint Kanban, Google Calendar e Digest Automático por E-mail — Tela ilustrativa com dados fictícios de demonstração.">
+              <img src="/prodify/prodify-sprints.png" alt="Tela ilustrativa do Kanban de Sprints do Prodify com prévia do digest automático por e-mail" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Kanban da Sprint &amp; Digest por E-mail (tela ilustrativa)</strong>
+              <span>Acompanhamento por critérios de aceite, datas e horários individuais com resumo entregue na caixa de entrada. <em>Dados fictícios de demonstração.</em></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Segundas-feiras: Visão da Semana</h4>
+            <p>No início da semana, o digest dispara o cronograma completo da Sprint ativa: tarefas do dia, eventuais pendências atrasadas e todas as entregas planejadas para a semana.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Terça a Domingo: Foco Diário</h4>
+            <p>Nos demais dias, o envio filtra apenas as atividades programadas para hoje e os itens em atraso, evitando fadiga de notificações e mantendo o foco na execução imediata.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Granularidade por Subtarefas</h4>
+            <p>A automação lê datas (<em>due_date</em>) e horários (<em>due_time</em>) individuais dos critérios de aceitação (subtarefas) não concluídos, dando visibilidade exata de cada passo da entrega.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Preferências Opt-in no Perfil</h4>
+            <p>Controle total pelo usuário nas configurações de perfil (ativação do lembrete e escolha da hora cheia em horário de Brasília), disparando e-mails somente quando há pendências reais.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section id="resultados">
     <div class="wrap">
-      <span class="section-label">Automação &amp; Controle de Execução</span>
-      <h2>Aviso automático das tarefas da Sprint por e-mail</h2>
-      <div class="summary">
-        <p>Planejar a sprint não garante sua execução se o usuário esquecer de consultar a ferramenta na rotina diária. Para elevar o controle sobre o que está em andamento, implementei um motor de avisos automáticos por e-mail (<strong>Supabase Edge Function + pg_cron + Resend</strong>) que entrega o plano de ação diretamente na caixa de entrada no horário configurado pelo usuário.</p>
-      </div>
-      <div class="grid-2">
-        <div class="block">
-          <h3>Segundas-feiras: Visão da Semana</h3>
-          <p>No início da semana, o digest dispara o cronograma completo da Sprint ativa: tarefas do dia, eventuais pendências atrasadas e todas as entregas planejadas para a semana.</p>
-        </div>
-        <div class="block">
-          <h3>Terça a Domingo: Foco Diário</h3>
-          <p>Nos demais dias, o envio filtra apenas as atividades programadas para hoje e os itens em atraso, evitando fadiga de notificações e mantendo o foco na execução imediata.</p>
-        </div>
-        <div class="block">
-          <h3>Granularidade por Subtarefas</h3>
-          <p>A automação lê datas (<em>due_date</em>) e horários (<em>due_time</em>) individuais dos critérios de aceitação (subtarefas) não concluídos, dando visibilidade exata de cada passo da entrega.</p>
-        </div>
-        <div class="block">
-          <h3>Preferências Opt-in no Perfil</h3>
-          <p>Controle total pelo usuário nas configurações de perfil (ativação do lembrete e escolha da hora cheia em horário de Brasília), disparando e-mails somente quando há pendências reais.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <span class="section-label">Pesquisa &amp; Validação</span>
+      <span class="section-label">Dados reais (anônimos) · Pesquisa &amp; Validação</span>
       <h2>O que os dados reais de uso revelaram</h2>
-      <p>Para além de construir a interface, conduzi um mapeamento de hipóteses (<strong>Assumption Mapping</strong>) e análise comportamental direta no banco do Supabase:</p>
-      <div class="grid-2">
-        <div class="block">
-          <h3>Descoberta no Discovery</h3>
-          <p>Usuários cadastravam dezenas de oportunidades na árvore de discovery, mas enfrentavam atrito na hora de calcular scores RICE continuamente, revelando uma barreira de hábito metodológico.</p>
+      <p>Análise comportamental 100% anônima direto no banco do Supabase (excluindo contas internas/de teste e o "Produto Exemplo" gerado automaticamente no cadastro). Os números mostram alto interesse na entrada, mas queda clara na passagem da exploração para a rotina contínua.</p>
+
+      <div class="data-kpis">
+        <div class="kpi-box">
+          <div class="kpi-val">26</div>
+          <div class="kpi-lbl">Usuários reais</div>
+          <div class="kpi-sub">24 navegaram no app · 647 page views</div>
         </div>
-        <div class="block">
-          <h3>Padrão de Onboarding</h3>
-          <p>A criação de múltiplos produtos sem dados preenchidos apontou que uma ferramenta all-in-one exige onboarding guiado e templates pré-configurados para evitar o abandono pós-criação.</p>
+        <div class="kpi-box">
+          <div class="kpi-val">84,6%</div>
+          <div class="kpi-lbl">Pesquisa de perfil</div>
+          <div class="kpi-sub">22 respondentes · 50% iniciantes/estudantes</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">23,1%</div>
+          <div class="kpi-lbl">Retorno em outro dia</div>
+          <div class="kpi-sub">6 usuários voltaram após o 1º acesso</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">19,2%</div>
+          <div class="kpi-lbl">Produto próprio</div>
+          <div class="kpi-sub">5 criaram além do produto de exemplo</div>
         </div>
       </div>
+
+      <div class="dist-card">
+        <div class="dist-head">
+          <h3>Funil real de exploração e ativação</h3>
+          <span>n = 26 usuários anônimos</span>
+        </div>
+        <div class="dist-rows">
+          <div class="dist-row">
+            <span class="dist-name">Navegaram no app</span>
+            <div class="dist-track"><div class="dist-fill" style="width:92.3%;"></div></div>
+            <span class="dist-val">24 (92,3%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Pesquisa de perfil</span>
+            <div class="dist-track"><div class="dist-fill" style="width:84.6%;"></div></div>
+            <span class="dist-val">22 (84,6%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Backlog &amp; Sprints</span>
+            <div class="dist-track"><div class="dist-fill" style="width:57.7%;"></div></div>
+            <span class="dist-val">15 (57,7%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">OKRs (tela nº 1)</span>
+            <div class="dist-track"><div class="dist-fill" style="width:50.0%;"></div></div>
+            <span class="dist-val">13 (50,0%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Discovery / OST</span>
+            <div class="dist-track"><div class="dist-fill" style="width:46.2%;"></div></div>
+            <span class="dist-val">12 (46,2%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Priorização RICE</span>
+            <div class="dist-track"><div class="dist-fill" style="width:34.6%;"></div></div>
+            <span class="dist-val">9 (34,6%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Editaram artefatos</span>
+            <div class="dist-track"><div class="dist-fill" style="width:30.8%;"></div></div>
+            <span class="dist-val">8 (30,8%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Roadmap &amp; Conc.</span>
+            <div class="dist-track"><div class="dist-fill" style="width:30.8%;"></div></div>
+            <span class="dist-val">8 (30,8%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Retorno outro dia</span>
+            <div class="dist-track"><div class="dist-fill" style="width:23.1%;"></div></div>
+            <span class="dist-val">6 (23,1%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Produto próprio</span>
+            <div class="dist-track"><div class="dist-fill" style="width:19.2%;"></div></div>
+            <span class="dist-val">5 (19,2%)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="feature-card">
+          <h4>Interesse na entrada vs. hábito contínuo</h4>
+          <p>Na pesquisa de entrada (n = 22), os principais objetivos declarados foram organizar OKRs (19), alinhar estratégia (18), gerenciar backlog (18) e melhorar priorização (16), com <strong>OKRs</strong> liderando em visualizações (194 views) e <strong>Backlog</strong> em alcance (15 usuários). Porém, apenas 30,8% interagiram com artefatos e 19,2% criaram um produto próprio — evidenciando atrito de adoção de rotina.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Perfil real da base &amp; aquisição orgânica</h4>
+          <p>Metade dos respondentes (50%) eram estudantes ou tinham menos de 1 ano de experiência em Produto, enquanto a outra metade tinha de 1 a 5+ anos. A maior parte chegou organicamente via <strong>Comunidades de Produto</strong> (10), <strong>LinkedIn</strong> (4) e <strong>Indicação</strong> (3) — confirmando que o desafio não era atração, e sim retenção em um software de escopo fechado.</p>
+        </div>
+      </div>
+
       <p class="quote">“Construir uma ferramenta rica em features é um exercício técnico; descobrir se o comportamento do usuário sustenta a rotina é a verdadeira disciplina de produto.”</p>
+      <p class="data-note">Nota metodológica: todos os números foram consolidados de forma estritamente anônima (sem nomes, e-mails ou títulos de produtos de terceiros), excluindo 8 contas internas/de teste e descartando os 22 projetos "Produto Exemplo" gerados automaticamente no onboarding.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <span class="section-label">Tecnologias</span>
-      <h2>Stack &amp; engenharia</h2>
+      <span class="section-label">Ferramentas</span>
+      <h2>Base tecnológica do Prodify</h2>
       <ul class="tech-list">
-        <li>React 18 &amp; TypeScript</li>
-        <li>Supabase (PostgreSQL, Auth, Edge Functions &amp; pg_cron)</li>
-        <li>Resend API &amp; Google Calendar API (Automações de Sprint)</li>
-        <li>Radix UI / TailwindCSS (Design System)</li>
-        <li>APIs de IA Generativa (Prompt engineering para RICE e OKRs)</li>
-        <li>TanStack Query &amp; Recharts (Dashboards analíticos)</li>
-        <li>pdf-lib &amp; Mammoth (Parser de documentos de produto)</li>
-        <li>Vitest &amp; Playwright (Testes automatizados)</li>
+        <li>Aplicativo Web (React &amp; Lovable) — interface interativa unificando os 4 módulos de produto</li>
+        <li>Banco de Dados &amp; Login na Nuvem (Supabase) — contas de usuários, OKRs, backlog e sprints salvos</li>
+        <li>Lembretes de Sprint por E-mail (Resend) — resumos automáticos agendados no horário de Brasília</li>
+        <li>Integração com Google Calendar — sincronização de prazos e entregas da Sprint na agenda</li>
+        <li>IA Contextual — apoio na criação de KRs, calibragem RICE e sugestões de critérios de aceite</li>
+        <li>Leitura de Documentos (PDF e Word) — importação automática de metas para estruturar OKRs</li>
+        <li>Dashboards &amp; Gráficos — acompanhamento visual do progresso de metas e ritmo das sprints</li>
+        <li>Design Padronizado &amp; Validação — interface consistente e testes automáticos nos fluxos principais</li>
       </ul>
     </div>
   </section>
@@ -268,18 +905,18 @@
     <div class="wrap">
       <span class="section-label">Decisão de negócio</span>
       <h2>Por que a melhor decisão foi engavetar o SaaS</h2>
-      <p>O Prodify atingiu status de MVP funcional e robusto. No entanto, a análise fria de viabilidade econômica apontou dois riscos críticos:</p>
+      <p>O Prodify chegou a um MVP funcional e completo. Mas, após acompanhar diversos cases reais de Product Managers e observar como eles realmente trabalham no dia a dia, percebi dois pontos decisivos que limitariam a escala do produto:</p>
       <div class="grid-2">
         <div class="block">
-          <h3>Disposição a pagar (WTP) restrita</h3>
-          <p>O público-alvo prioritário (aspirantes a PM e profissionais em transição) possui orçamento restrito e alta sensibilidade a preço, dificultando a monetização de um SaaS com custos de infraestrutura e tokens de IA.</p>
+          <h3>Escopo fechado vs. rotina real de cada PM</h3>
+          <p>Na prática, cada PM tem sua própria forma de trabalhar, combina frameworks diferentes — que muitas vezes são adaptados para o contexto da empresa — e até cria modelos próprios. Um software com escopo fechado não teria flexibilidade suficiente para escalar e atender realidades tão distintas.</p>
         </div>
         <div class="block">
-          <h3>Disciplina vs. Ferramenta</h3>
-          <p>A fragmentação que o app resolvia frequentemente era um problema comportamental de rotina, e não apenas de software. Forçar um ecossistema fechado criava fricção desnecessária para quem já usava planilhas.</p>
+          <h3>Agentes de IA no lugar de ferramentas de framework</h3>
+          <p>Também observei que agentes de IA passaram a ser muito mais usuais do que frameworks rígidos para apoiar a tomada de decisão — hoje, um PM consegue rodar qualquer framework diretamente dentro de uma LLM, no seu contexto real, sem precisar adotar mais um SaaS.</p>
         </div>
       </div>
-      <p>A decisão de não investir em escala comercial foi intencional e estratégica: saber encerrar um ciclo quando as métricas de viabilidade indicam limites econômicos poupa recursos e comprova maturidade de gestão.</p>
+      <p>Somado à sensibilidade de preço do público-alvo, decidi conscientemente não investir em escala comercial: saber encerrar um ciclo quando a realidade do mercado aponta limites estruturais poupa recursos e reflete maturidade de produto.</p>
     </div>
   </section>
 
@@ -324,6 +961,81 @@
     <p>Thalgy de Oliveira Lino · 2026</p>
   </div>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da tela ilustrativa">
+  <button type="button" class="lightbox-close" id="lightboxClose">Fechar ✕</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+  (function(){
+    // Controle acessível das subabas de módulos
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.module-tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.module-panel'));
+
+    function activateTab(tab){
+      var targetId = tab.getAttribute('data-target');
+      tabs.forEach(function(t){
+        var isCurrent = t === tab;
+        t.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        t.tabIndex = isCurrent ? 0 : -1;
+      });
+      panels.forEach(function(p){
+        if (p.id === targetId) p.classList.add('active');
+        else p.classList.remove('active');
+      });
+    }
+
+    tabs.forEach(function(tab, idx){
+      tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      tab.addEventListener('click', function(){ activateTab(tab); });
+      tab.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowRight'){
+          e.preventDefault();
+          var next = tabs[(idx + 1) % tabs.length];
+          next.focus();
+          activateTab(next);
+        } else if (e.key === 'ArrowLeft'){
+          e.preventDefault();
+          var prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          activateTab(prev);
+        }
+      });
+    });
+
+    // Lightbox modal para ampliar qualquer tela
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lightboxImg');
+    var lbCap = document.getElementById('lightboxCaption');
+    var lbClose = document.getElementById('lightboxClose');
+    var btns = document.querySelectorAll('.screen-btn');
+
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var src = btn.getAttribute('data-full');
+        var cap = btn.getAttribute('data-caption') || '';
+        lbImg.src = src;
+        lbImg.alt = cap;
+        lbCap.textContent = cap;
+        lb.classList.add('open');
+      });
+    });
+
+    function closeLb(){
+      lb.classList.remove('open');
+      lbImg.src = '';
+    }
+    lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', function(e){
+      if (e.target === lb) closeLb();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+    });
+  })();
+</script>
 
 </body>
 </html>

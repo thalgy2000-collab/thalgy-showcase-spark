@@ -18,7 +18,7 @@
     --accent-dark:#065F46;
     --accent-soft:#D1FAE5;
     --line:#D9DBD3;
-    --maxw:760px;
+    --maxw:880px;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -40,9 +40,9 @@
   }
   a{color:var(--accent-dark);text-decoration:none;}
   a:hover{text-decoration:underline;}
-  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
   .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
-  p{margin:0 0 1.1em; color:var(--ink-soft); max-width:62ch;}
+  p{margin:0 0 1.1em; color:var(--ink-soft); max-width:66ch;}
 
   header{
     position:sticky; top:0; z-index:20;
@@ -69,7 +69,7 @@
     letter-spacing:.04em; text-transform:uppercase; margin-bottom:16px; font-weight:600;
   }
   .hero h1{font-size:clamp(2rem,4.5vw,3rem); max-width:18ch;}
-  .hero p.lede{font-size:1.1rem; max-width:52ch; color:var(--ink-soft);}
+  .hero p.lede{font-size:1.08rem; max-width:60ch; color:var(--ink-soft);}
 
   section{padding:56px 0; border-bottom:1px solid var(--line);}
   .section-label{
@@ -85,17 +85,298 @@
   }
   .tag.status{border-color:var(--accent); color:var(--accent-dark); background:var(--accent-soft);}
 
+  .metrics-strip{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:12px;
+    margin-top:24px;
+  }
+  .metric-box{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:14px 16px;
+  }
+  .metric-val{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1.45rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.1;
+    margin-bottom:4px;
+  }
+  .metric-lbl{
+    font-size:.78rem;
+    color:var(--ink-soft);
+    line-height:1.3;
+  }
+
   .summary{
     background:var(--paper-alt);
     border-left:3px solid var(--accent);
     padding:20px 22px;
-    margin:0 0 28px;
+    margin:0 0 24px;
   }
-  .summary p{margin:0; color:var(--ink-soft);}
+  .summary p{margin:0; color:var(--ink-soft); max-width:none;}
 
-  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+  /* Loop visual de 4 etapas */
+  .loop-strip{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:10px;
+    margin-top:24px;
+  }
+  .loop-step{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:14px 14px;
+    position:relative;
+  }
+  .loop-num{
+    display:inline-block;
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.05em;
+    color:var(--accent-dark);
+    text-transform:uppercase;
+    margin-bottom:4px;
+  }
+  .loop-step strong{
+    display:block;
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:500;
+    font-size:1rem;
+    color:var(--ink);
+    margin-bottom:4px;
+  }
+  .loop-step span:not(.loop-num){
+    display:block;
+    font-size:.82rem;
+    color:var(--ink-soft);
+    line-height:1.35;
+  }
+
+  /* Subabas interativas */
+  .module-tablist{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:8px;
+    margin:24px 0 24px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:12px;
+  }
+  .module-tab{
+    appearance:none;
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:12px 14px;
+    text-align:left;
+    font-family:'IBM Plex Sans',-apple-system,sans-serif;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:border-color .18s ease, background .18s ease, color .18s ease;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .module-tab:hover{
+    border-color:var(--accent);
+    color:var(--ink);
+  }
+  .module-tab[aria-selected="true"]{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--paper);
+  }
+  .module-tab .tab-num{
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    opacity:.75;
+  }
+  .module-tab[aria-selected="true"] .tab-num{
+    color:#6EE7B7;
+    opacity:1;
+  }
+  .module-tab .tab-name{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1rem;
+    font-weight:500;
+    line-height:1.2;
+  }
+  .module-tab .tab-sub{
+    font-size:.76rem;
+    opacity:.78;
+    line-height:1.25;
+  }
+
+  .module-panel{
+    display:none;
+    animation:panelFade .22s ease;
+  }
+  .module-panel.active{
+    display:block;
+  }
+  @keyframes panelFade{
+    from{opacity:0; transform:translateY(6px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .panel-header{
+    margin-bottom:20px;
+  }
+  .panel-header h3{
+    font-size:clamp(1.25rem,2.4vw,1.55rem);
+    margin-bottom:6px;
+  }
+  .panel-header p{
+    margin:0;
+    max-width:68ch;
+  }
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:20px 28px; margin-top:24px;}
+  .feature-card{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:16px 18px;
+  }
+  .feature-card h4{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1.02rem;
+    font-weight:500;
+    color:var(--ink);
+    margin:0 0 6px;
+  }
+  .feature-card p{
+    font-size:.92rem;
+    margin:0;
+    max-width:none;
+    line-height:1.55;
+  }
   .block h3{font-size:1.05rem; margin-bottom:.5em;}
   .block p{font-size:.96rem;}
+
+  .screens-stack{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+  .screen-figure{
+    margin:0;
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .screen-btn{
+    all:unset;
+    display:block;
+    width:100%;
+    cursor:zoom-in;
+    border-bottom:1px solid var(--line);
+    background:#F6F7F9;
+    position:relative;
+  }
+  .screen-btn img{
+    display:block;
+    width:100%;
+    height:auto;
+    transition:opacity .15s ease;
+  }
+  .screen-btn:hover img{opacity:.95;}
+  .screen-hint{
+    position:absolute;
+    right:12px;
+    bottom:12px;
+    background:rgba(18,20,26,.82);
+    color:#F6F7F5;
+    font-size:.74rem;
+    padding:4px 9px;
+    border-radius:2px;
+    border:1px solid rgba(255,255,255,.18);
+    pointer-events:none;
+  }
+  .screen-badge{
+    position:absolute;
+    left:12px;
+    bottom:12px;
+    background:rgba(18,20,26,.84);
+    color:#FDE68A;
+    font-size:.74rem;
+    font-weight:600;
+    padding:4px 10px;
+    border-radius:2px;
+    border:1px solid rgba(253,230,138,.35);
+    pointer-events:none;
+  }
+  .screen-caption{
+    padding:14px 18px;
+  }
+  .screen-caption strong{
+    display:block;
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:500;
+    font-size:.98rem;
+    color:var(--ink);
+    margin-bottom:3px;
+  }
+  .screen-caption span{
+    display:block;
+    font-size:.88rem;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+
+  /* Lightbox Modal */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:rgba(18,20,26,.88);
+    backdrop-filter:blur(4px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease;
+  }
+  .lightbox.open{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .lightbox-close{
+    align-self:flex-end;
+    background:var(--paper);
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:6px 14px;
+    font-size:.88rem;
+    font-family:inherit;
+    cursor:pointer;
+    margin-bottom:12px;
+  }
+  .lightbox-img{
+    max-width:96vw;
+    max-height:82vh;
+    border:1px solid var(--line);
+    border-radius:2px;
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+    background:#F6F7F9;
+  }
+  .lightbox-caption{
+    color:var(--paper);
+    font-size:.9rem;
+    margin-top:12px;
+    text-align:center;
+    max-width:65ch;
+  }
 
   .tech-list{
     list-style:none; padding:0; margin:0 0 1.2em;
@@ -110,7 +391,7 @@
 
   .quote{
     font-family:'Fraunces',serif; font-size:1.25rem; line-height:1.35;
-    color:var(--ink); margin:32px 0 16px; max-width:48ch;
+    color:var(--ink); margin:32px 0 8px; max-width:52ch;
   }
 
   .diagram{
@@ -119,13 +400,12 @@
     padding:28px;
     border-radius:4px;
     font-family:monospace;
-    font-size:.86rem;
-    line-height:1.6;
-    margin:24px 0 32px;
+    font-size:.84rem;
+    line-height:1.65;
+    margin:24px 0 28px;
     overflow-x:auto;
+    white-space:pre;
   }
-  .diagram strong{color:#34D399;}
-  .diagram em{color:#93C5FD; font-style:normal;}
 
   .cta{
     display:inline-flex; align-items:center; gap:8px;
@@ -145,7 +425,10 @@
   }
   footer p{margin:0 0 .4em;}
 
-  @media (max-width:640px){
+  @media (max-width:720px){
+    .metrics-strip{grid-template-columns:1fr 1fr;}
+    .loop-strip{grid-template-columns:1fr 1fr;}
+    .module-tablist{grid-template-columns:1fr 1fr;}
     .grid-2{grid-template-columns:1fr;}
     .tech-list{grid-template-columns:1fr;}
   }
@@ -165,16 +448,33 @@
     <div class="wrap">
       <span class="eyebrow">Case de FinTech, IA &amp; Automação · 2026</span>
       <h1>Budget Buddy <span style="color:var(--accent);">·</span> 2026</h1>
-      <p class="lede">Ecossistema financeiro pessoal completo: aplicação web de controle orçamentário (Planejado vs. Realizado por competência) sincronizada em tempo real com um Bot de IA no Telegram com visão computacional, áudio e linguagem natural para registro sem atrito.</p>
+      <p class="lede">Ecossistema financeiro pessoal completo: aplicação web de controle orçamentário (Planejado vs. Realizado por competência) sincronizada em tempo real com um Bot de IA no Telegram com leitura de comprovantes, áudio e texto livre.</p>
       <div class="case-tags">
         <span class="tag status">● Em produção / Operacional</span>
         <span class="tag">FinTech &amp; Gestão Financeira</span>
-        <span class="tag">Bot Telegram (Grammy)</span>
+        <span class="tag">Bot Telegram</span>
         <span class="tag">IA Multimodal (Google Gemini)</span>
-        <span class="tag">Visão OCR (Comprovantes &amp; PIX)</span>
-        <span class="tag">Transcrição de Áudio</span>
-        <span class="tag">Supabase Realtime &amp; Auth</span>
-        <span class="tag">React &amp; Recharts</span>
+        <span class="tag">Leitura de Comprovantes &amp; PIX</span>
+        <span class="tag">Supabase Realtime</span>
+        <span class="tag">React &amp; Dashboards</span>
+      </div>
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <div class="metric-val">&lt; 4 seg</div>
+          <div class="metric-lbl">Do comprovante no Telegram ao lançamento salvo</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">4 entradas</div>
+          <div class="metric-lbl">Print PIX, PDF, áudio e texto livre</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">&gt; 96%</div>
+          <div class="metric-lbl">Precisão na leitura e categorização com IA</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">Tempo real</div>
+          <div class="metric-lbl">Sincronização direta do Bot para o painel web</div>
+        </div>
       </div>
     </div>
   </section>
@@ -184,9 +484,186 @@
       <span class="section-label">O problem statement</span>
       <h2>A barreira de hábito no controle financeiro pessoal</h2>
       <div class="summary">
-        <p>A imensa maioria dos aplicativos e planilhas financeiras falha pelo mesmo motivo: o atrito de registro. Abrir um aplicativo bancário, depois abrir um app de finanças, autenticar, escolher categoria, digitar data e centavos no meio da rotina é uma tarefa repetitiva que quase todo usuário abandona após poucas semanas.</p>
+        <p>A imensa maioria dos aplicativos e planilhas financeiras falha pelo mesmo motivo: o atrito de registro. Abrir um app bancário, depois abrir um app de finanças, autenticar, escolher categoria e digitar centavos no meio da rotina é uma tarefa repetitiva que quase todo usuário abandona após poucas semanas.</p>
       </div>
-      <p>Além da fricção do input diário, existe a desconexão entre <strong>Orçamento Planejado</strong> e <strong>Execução Real</strong>. Usuários costumam saber quanto ganham e quanto gastaram no total do mês, mas têm pouca visibilidade preditiva de desvios em categorias essenciais (alimentação, lazer, moradia) antes que o orçamento estoure.</p>
+      <p>Além da fricção do registro diário, existe a desconexão entre <strong>Orçamento Planejado</strong> e <strong>Execução Real</strong>. Sem acompanhamento contínuo por categoria (alimentação, transporte, lazer, moradia), fica difícil perceber desvios antes que o orçamento estoure.</p>
+      <div class="loop-strip">
+        <div class="loop-step">
+          <span class="loop-num">01 · Capturar</span>
+          <strong>Enviar no Telegram</strong>
+          <span>Print PIX, boleto PDF, voz ou texto rápido na rotina.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">02 · Extrair</span>
+          <strong>Classificar com IA</strong>
+          <span>Gemini lê valor, data, local e identifica a categoria.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">03 · Confirmar</span>
+          <strong>Validar em 1 toque</strong>
+          <span>Botões inline permitem aprovar ou ajustar na hora.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">04 · Acompanhar</span>
+          <strong>Controlar no Painel</strong>
+          <span>Planejado vs. realizado e gráficos atualizados ao vivo.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modulos">
+    <div class="wrap">
+      <span class="section-label">Fluxo do produto</span>
+      <h2>Explore as 4 telas reais do app</h2>
+      <p>Capturas feitas diretamente da aplicação real <strong>Budget Buddy (Finance Fácil)</strong> rodando com <em>dados fictícios de demonstração</em> para preservar a privacidade financeira. Clique em qualquer imagem para ampliar.</p>
+
+      <div class="module-tablist" role="tablist" aria-label="Telas reais do Budget Buddy">
+        <button type="button" class="module-tab" role="tab" aria-selected="true" aria-controls="tab-dashboard" data-target="tab-dashboard">
+          <span class="tab-num">01 · Visão Geral</span>
+          <span class="tab-name">Painel &amp; Receitas</span>
+          <span class="tab-sub">KPIs &amp; saldo mensal</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" aria-selected="false" aria-controls="tab-despesas" data-target="tab-despesas">
+          <span class="tab-num">02 · Orçamento</span>
+          <span class="tab-name">Despesas &amp; Limites</span>
+          <span class="tab-sub">Planejado × realizado</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" aria-selected="false" aria-controls="tab-detalhe" data-target="tab-detalhe">
+          <span class="tab-num">03 · Sub-itens</span>
+          <span class="tab-name">Detalhe da Categoria</span>
+          <span class="tab-sub">Notas, parcelas &amp; itens</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" aria-selected="false" aria-controls="tab-graficos" data-target="tab-graficos">
+          <span class="tab-num">04 · Analytics</span>
+          <span class="tab-name">Gráficos &amp; Tendências</span>
+          <span class="tab-sub">Filtros &amp; evolução 6m</span>
+        </button>
+      </div>
+
+      <!-- Tela 01 -->
+      <div id="tab-dashboard" class="module-panel active" role="tabpanel">
+        <div class="panel-header">
+          <h3>Painel mensal, resumo &amp; tabela de Receitas</h3>
+          <p>Logo ao entrar, o app exibe os cards consolidados de Receitas, Despesas e Saldo do mês selecionado, além de atalhos rápidos para ocultar valores, duplicar planejado e criar categorias.</p>
+        </div>
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/budget-buddy/budget-dashboard.png" data-caption="Tela real do painel principal do Budget Buddy (Finance Fácil) — dados fictícios de demonstração para privacidade financeira.">
+              <img src="/budget-buddy/budget-dashboard.png" alt="Tela real do painel principal do Budget Buddy exibindo cards de Receitas, Despesas, Saldo e tabela de Receitas" loading="lazy">
+              <span class="screen-badge">Dados fictícios · Demo</span>
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Painel principal &amp; Receitas (tela real · dados fictícios)</strong>
+              <span>Navegação por competência mensal, modo privacidade (<em>Ocultar</em>), histórico de alterações e diferença automática entre planejado e realizado. <em>Dados fictícios de demonstração.</em></span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Resumo imediato do mês</h4>
+            <p>Três cards diretos mostram o executado versus o planejado em Receitas, Despesas e Saldo final com barra visual de consumo.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Privacidade e produtividade</h4>
+            <p>Botão para mascarar valores na tela e ação de duplicar o planejamento do mês anterior ou seguinte em um clique.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tela 02 -->
+      <div id="tab-despesas" class="module-panel" role="tabpanel">
+        <div class="panel-header">
+          <h3>Tabela de Despesas com parcelas, status &amp; histórico</h3>
+          <p>Todas as categorias fixas, variáveis e financeiras organizadas lado a lado, sinalizando contas pagas/pendentes, número da parcela e diferença frente ao teto planejado.</p>
+        </div>
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/budget-buddy/budget-despesas.png" data-caption="Tabela real de Despesas do Budget Buddy (Finance Fácil) com status Pago/Pendente, parcelas e diferença — dados fictícios.">
+              <img src="/budget-buddy/budget-despesas.png" alt="Tela real da tabela de Despesas do Budget Buddy exibindo Planejado, Realizado, Diferença e parcelas" loading="lazy">
+              <span class="screen-badge">Dados fictícios · Demo</span>
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Controle de Despesas &amp; Limites (tela real · dados fictícios)</strong>
+              <span>Edição rápida inline, selos de parcela (ex.: <em>5/12</em>, <em>3/6</em>), destaque em vermelho para estouros e ícone de histórico por linha. <em>Dados fictícios de demonstração.</em></span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Diferença automática em tempo real</h4>
+            <p>Cada linha compara o realizado contra o planejado e destaca sobras em verde e desvios negativos em vermelho.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Parcelas e vencimentos visíveis</h4>
+            <p>Badges discretos mostram exatamente em que parcela está cada compromisso e se o pagamento já foi quitado.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tela 03 -->
+      <div id="tab-detalhe" class="module-panel" role="tabpanel">
+        <div class="panel-header">
+          <h3>Detalhe da categoria &amp; sub-itens alimentados pelo Bot</h3>
+          <p>Ao clicar no ícone de informações de qualquer linha, o modal abre observações, parcelas, vencimento, status de pagamento e a lista de sub-itens que somam automaticamente o total realizado.</p>
+        </div>
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/budget-buddy/budget-detalhe.png" data-caption="Modal real de detalhes da categoria Alimentação / Mercado no Budget Buddy com sub-itens e subtotal automático — dados fictícios.">
+              <img src="/budget-buddy/budget-detalhe.png" alt="Tela real do modal de detalhes de categoria do Budget Buddy exibindo observações, parcelas e sub-itens" loading="lazy">
+              <span class="screen-badge">Dados fictícios · Demo</span>
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Modal de detalhes &amp; sub-itens (tela real · dados fictícios)</strong>
+              <span>É aqui que os lançamentos enviados pelo Bot no Telegram aparecem agrupados, com cálculo automático de subtotal antes de salvar. <em>Dados fictícios de demonstração.</em></span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Soma automática de sub-itens</h4>
+            <p>Cada compra ou comprovante adicionado vira um sub-item rastreável que atualiza o total realizado da categoria na hora.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Contexto completo em um modal</h4>
+            <p>Observações livres, total/número de parcelas, data de vencimento e chave <em>Pago / Pendente</em> centralizados em um só lugar.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tela 04 -->
+      <div id="tab-graficos" class="module-panel" role="tabpanel">
+        <div class="panel-header">
+          <h3>Gráficos interativos &amp; tendência de 6 meses</h3>
+          <p>A rota dedicada de Gráficos permite filtrar por tipo (Receitas, Despesas ou Todos), selecionar categorias específicas e acompanhar o comparativo planejado vs. realizado e a evolução mensal.</p>
+        </div>
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/budget-buddy/budget-graficos.png" data-caption="Tela real de Gráficos do Budget Buddy (Finance Fácil) com filtros, Resumo Geral e Tendência de 6 meses — dados fictícios.">
+              <img src="/budget-buddy/budget-graficos.png" alt="Tela real de gráficos do Budget Buddy com filtros por categoria, gráfico Resumo Geral e Tendência de 6 meses" loading="lazy">
+              <span class="screen-badge">Dados fictícios · Demo</span>
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Gráficos &amp; tendências semestrais (tela real · dados fictícios)</strong>
+              <span>Filtros clicáveis por categoria, comparativo Planejado × Realizado e série histórica dinâmica construída com Recharts. <em>Dados fictícios de demonstração.</em></span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Filtros combináveis por categoria</h4>
+            <p>Ative ou limpe categorias em um clique para isolar gastos variáveis, contas fixas ou apenas fontes de receita.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Visão de curto e médio prazo</h4>
+            <p>Alterna o período da tendência (ex.: 6 meses) para avaliar consistência e identificar desvios recorrentes.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -194,60 +671,44 @@
     <div class="wrap">
       <span class="section-label">A arquitetura da solução</span>
       <h2>Do comprovante ao dashboard em 3 segundos</h2>
-      <p>A solução foi desenhada para eliminar 100% da fricção de entrada, permitindo que qualquer gasto seja registrado onde o usuário já se comunica todos os dias: no Telegram.</p>
+      <p>A solução foi desenhada para eliminar o atrito de entrada, permitindo que qualquer gasto seja registrado onde o usuário já se comunica todos os dias: no Telegram.</p>
 
       <div class="diagram">
 [Input no Telegram] 📸 Print PIX / Comprovante PDF / 🎤 Áudio / 💬 Texto livre
        │
        ▼
 [Agente IA - Google Gemini]
-├── OCR & Visão Computacional (extrai estabelecimento, valor exato e data)
-├── Mapeamento Semântico (identifica categoria cadastrada no app)
-└── Resolução de Competência (determina mês/ano YYYY-MM)
+├── Leitura visual (extrai estabelecimento, valor exato e data)
+├── Mapeamento semântico (identifica categoria cadastrada no app)
+└── Resolução de competência (determina mês/ano)
        │
        ▼
-[Confirmação Interativa] Botões inline no Telegram [Confirmar / Trocar Categoria / Mês]
+[Confirmação Interativa] Botões inline [Confirmar / Trocar Categoria / Mês]
        │
        ▼
-[Banco Supabase / Cloud]
-├── Registra sub-item com data e detalhes
-├── Incrementa valor Realizado (Actual) da Categoria
-└── Sincroniza via Realtime com Dashboard Web Recharts (Saldo, Gráficos e Desvios)
+[Banco Supabase na Nuvem]
+├── Registra o lançamento com data, origem e detalhes
+├── Atualiza o valor Realizado da categoria
+└── Sincroniza em tempo real com o painel web (saldo, gráficos e desvios)
       </div>
-
-      <div class="grid-2">
-        <div class="block">
-          <h3>Input Multimodal Sem Fricção</h3>
-          <p>O usuário pode tirar um print do comprovante PIX, encaminhar um PDF de boleto, mandar uma mensagem de voz (<em>"Almoço executivo 48 reais"</em>) ou texto rápido (<em>"Shell 150"</em>).</p>
-        </div>
-        <div class="block">
-          <h3>Classificação Inteligente com Gemini</h3>
-          <p>A IA analisa o contexto, extrai montantes numéricos com precisão monetária, data e classifica o gasto contra a lista dinâmica de categorias existentes do usuário.</p>
-        </div>
-        <div class="block">
-          <h3>Planejado vs. Realizado (Budgeting)</h3>
-          <p>Visão mensal clara por competência: controle de metas planejadas vs. despesas reais, indicando percentual consumido e alertando desvios por categoria.</p>
-        </div>
-        <div class="block">
-          <h3>Analytics e Gráficos Interativos</h3>
-          <p>Dashboard analítico em Recharts com visão consolidada de receitas, despesas fixas/variáveis, fluxo de caixa e evolução temporal de economia líquida.</p>
-        </div>
+      <div class="summary" style="margin-bottom:0;">
+        <p><strong>Disponibilidade:</strong> a automação via Bot no Telegram está restrita apenas ao meu uso pessoal, pois optei por não escalar essa camada para terceiros. Já o <strong>sistema web de controle financeiro</strong> permanece disponível no ar para uso.</p>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <span class="section-label">Engenharia &amp; Stack</span>
-      <h2>Tecnologia orientada a velocidade e autonomia</h2>
+      <span class="section-label">Ferramentas</span>
+      <h2>Base tecnológica do Budget Buddy</h2>
       <ul class="tech-list">
-        <li><strong>Frontend:</strong> React 18, TypeScript, TailwindCSS, Shadcn/ui</li>
-        <li><strong>Backend &amp; Dados:</strong> Supabase (PostgreSQL, Row Level Security, Auth)</li>
-        <li><strong>Bot Telegram:</strong> Node.js, TypeScript, Grammy Framework</li>
-        <li><strong>IA Multimodal:</strong> Google Generative AI (Gemini 1.5/2.5)</li>
-        <li><strong>Processamento de Voz:</strong> Edge TTS / Audio processing pipeline</li>
-        <li><strong>Visualização:</strong> Recharts (análise de tendências e distribuição)</li>
-        <li><strong>Infraestrutura:</strong> Lovable Cloud Deploy + Node Service</li>
+        <li>Aplicativo Web (React &amp; Lovable) — painel financeiro responsivo com visão mensal por competência</li>
+        <li>Banco de Dados &amp; Login na Nuvem (Supabase) — armazenamento seguro e atualização em tempo real</li>
+        <li>Bot de Conversa no Telegram — canal de registro sem atrito com botões de confirmação em 1 toque</li>
+        <li>IA para Fotos, PDFs e Áudio (Google Gemini) — leitura automática de comprovantes PIX, notas e voz</li>
+        <li>Classificação Inteligente — reconhecimento de estabelecimento, valor, data e categoria do usuário</li>
+        <li>Dashboards &amp; Gráficos — acompanhamento visual de receitas, despesas e evolução de economia</li>
+        <li>Hospedagem Integrada — aplicativo web na nuvem conectado ao serviço contínuo do bot</li>
       </ul>
     </div>
   </section>
@@ -258,11 +719,11 @@
       <h2>Automação que gera consistência real</h2>
       <div class="grid-2">
         <div class="block">
-          <h3>Zero Abandono de Rotina</h3>
-          <p>O registro de despesas caiu de uma média de 90 segundos (abrir app tradicional e preencher 5 campos) para menos de 4 segundos via print no Telegram.</p>
+          <h3>Zero abandono de rotina</h3>
+          <p>O registro de despesas caiu de uma média de 90 segundos (abrir app tradicional e preencher vários campos) para menos de 4 segundos via print ou áudio no Telegram.</p>
         </div>
         <div class="block">
-          <h3>Precisão na Classificação</h3>
+          <h3>Precisão na classificação</h3>
           <p>A taxa de acerto do Gemini na identificação de estabelecimentos, datas e associação correta de categorias superou 96% nos testes com comprovantes reais.</p>
         </div>
       </div>
@@ -274,7 +735,7 @@
     <div class="wrap">
       <span class="section-label">Acesso ao Projeto</span>
       <h2>Explore a aplicação</h2>
-      <p>Acesse o ambiente em produção do Budget Buddy e confira a experiência completa de planejamento e dashboards analíticos.</p>
+      <p>O <strong>sistema web de controle financeiro</strong> está disponível no ar para quem quiser criar uma conta e explorar a ferramenta. A <strong>automação com o Bot no Telegram</strong> permanece restrita apenas ao meu uso pessoal, já que optei por não escalar a solução.</p>
       <a class="cta primary" href="https://budget-buddy-app-733.lovable.app" target="_blank" rel="noopener">Acessar App ao Vivo ↗</a>
       <a class="cta" href="/">← Voltar ao portfólio</a>
     </div>
@@ -286,6 +747,81 @@
     <p>Thalgy de Oliveira Lino · 2026</p>
   </div>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da tela ilustrativa">
+  <button type="button" class="lightbox-close" id="lightboxClose">Fechar ✕</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+  (function(){
+    // Controle acessível das subabas das telas
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.module-tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.module-panel'));
+
+    function activateTab(tab){
+      var targetId = tab.getAttribute('data-target');
+      tabs.forEach(function(t){
+        var isCurrent = t === tab;
+        t.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        t.tabIndex = isCurrent ? 0 : -1;
+      });
+      panels.forEach(function(p){
+        if (p.id === targetId) p.classList.add('active');
+        else p.classList.remove('active');
+      });
+    }
+
+    tabs.forEach(function(tab, idx){
+      tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      tab.addEventListener('click', function(){ activateTab(tab); });
+      tab.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowRight'){
+          e.preventDefault();
+          var next = tabs[(idx + 1) % tabs.length];
+          next.focus();
+          activateTab(next);
+        } else if (e.key === 'ArrowLeft'){
+          e.preventDefault();
+          var prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          activateTab(prev);
+        }
+      });
+    });
+
+    // Lightbox modal para ampliar qualquer tela
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lightboxImg');
+    var lbCap = document.getElementById('lightboxCaption');
+    var lbClose = document.getElementById('lightboxClose');
+    var btns = document.querySelectorAll('.screen-btn');
+
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var src = btn.getAttribute('data-full');
+        var cap = btn.getAttribute('data-caption') || '';
+        lbImg.src = src;
+        lbImg.alt = cap;
+        lbCap.textContent = cap;
+        lb.classList.add('open');
+      });
+    });
+
+    function closeLb(){
+      lb.classList.remove('open');
+      lbImg.src = '';
+    }
+    lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', function(e){
+      if (e.target === lb) closeLb();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+    });
+  })();
+</script>
 
 </body>
 </html>

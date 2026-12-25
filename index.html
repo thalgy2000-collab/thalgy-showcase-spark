@@ -278,7 +278,7 @@
     background-color:#0E1116;
     background-image: url('/capa_portfolio_clean.jpg');
     background-size: cover;
-    background-position: center;
+    background-position: center 54%;
     color:#FBF1EA;
     opacity:1 !important;
   }
@@ -371,7 +371,7 @@
 
   .project-covers > .cover-card:last-child:nth-child(odd){
     grid-column: 1 / -1;
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 16 / 9;
   }
 
   .tab-panel{display:none;}
@@ -522,6 +522,7 @@
     .case-grid{grid-template-columns:1fr;}
     .project-covers{grid-template-columns:1fr;}
     .cover-card{aspect-ratio:4/3; padding:24px;}
+    .project-covers > .cover-card:last-child:nth-child(odd){aspect-ratio:4/3;}
     .job{grid-template-columns:1fr; gap:6px;}
     .skills-grid{grid-template-columns:1fr 1fr;}
     .contact-grid{grid-template-columns:1fr;}
@@ -550,7 +551,7 @@
     <div class="wrap">
       <span class="eyebrow">Portfólio 2026</span>
       <h1>Thalgy de Oliveira Lino</h1>
-      <p class="lede">Atuo na intersecção entre operações, tecnologia e crescimento. Desenvolvo automações com IA, estruturo processos de ponta a ponta no e-commerce e transformo dados em decisões práticas de negócio.</p>
+      <p class="lede">Atuo na intersecção entre produto, experimentação e tecnologia no e-commerce. Desenvolvo sistemas internos com IA, conduzo testes A/B e sequenciais em escala e transformo evidências em decisões práticas de crescimento.</p>
       <div class="hero-actions">
         <a href="#projects" class="btn primary">Ver projetos ↓</a>
         <a href="https://www.linkedin.com/in/thalgy-lino-438445196/" class="btn ghost">LinkedIn ↗</a>
@@ -597,22 +598,22 @@
             <div class="cover-foot"><span class="cover-pill">Ver case completo →</span></div>
           </div>
         </a>
-        <a href="case-automacao-shopee.html" class="cover-card cover-shopee">
-          <div class="cover-reveal">
-            <span class="cover-eyebrow">● Operações, IA &amp; RPA</span>
-            <div>
-              <h3 class="cover-title">Zapee · Automação Shopee <span class="cover-year">2026</span></h3>
-              <p class="cover-sub">Esteira de 6 agentes: ERP Sankhya → Fotos → IA &amp; Supabase → RPA Magis5 &amp; Shopee</p>
-            </div>
-            <div class="cover-foot"><span class="cover-pill">Ver case completo →</span></div>
-          </div>
-        </a>
         <a href="case-budget-buddy.html" class="cover-card cover-budget">
           <div class="cover-reveal">
             <span class="cover-eyebrow">● FinTech · Automação &amp; IA</span>
             <div>
               <h3 class="cover-title">Budget Buddy <span class="cover-year">2026</span></h3>
               <p class="cover-sub">Gestão Financeira &amp; Bot Telegram Multimodal (Gemini)</p>
+            </div>
+            <div class="cover-foot"><span class="cover-pill">Ver case completo →</span></div>
+          </div>
+        </a>
+        <a href="case-automacao-shopee.html" class="cover-card cover-shopee">
+          <div class="cover-reveal">
+            <span class="cover-eyebrow">● Produto, Experimentação &amp; Operações</span>
+            <div>
+              <h3 class="cover-title">Zapee · Central de Inteligência Shopee <span class="cover-year">2026</span></h3>
+              <p class="cover-sub">Radar Executivo · Diário de Testes (14 experimentos A/B e sequenciais) · Cockpit · Agentes IA/RPA</p>
             </div>
             <div class="cover-foot"><span class="cover-pill">Ver case completo →</span></div>
           </div>
@@ -634,9 +635,10 @@
         <div>
           <h3>Analista de Marketplaces</h3>
           <ul>
+            <li>Criação e operação de <span class="metric">5 agentes automatizados (Zapee)</span> com IA e robôs de navegação para extração de ERP, padronização de fotos, enriquecimento SEO e publicação em escala na Shopee</li>
             <li>Gestão de funil E2E — Growth + Customer Experience</li>
-            <li>Testes A/B em criativos e títulos de anúncios para tráfego qualificado</li>
-            <li>Fluxo proativo de negociação em situação de stockout — <span class="metric">+15% vendas · -20% churn</span></li>
+            <li>Programa contínuo de experimentação em anúncios (14 testes ativos entre A/B pareados e sequenciais), medindo efeito líquido contra a loja (DiD) e guardrails</li>
+            <li>Criação de vídeos com IA com foco em aumentar a conversão orgânica da loja</li>
           </ul>
         </div>
       </div>
@@ -647,6 +649,7 @@
           <h3>Analista de Marketplaces</h3>
           <ul>
             <li>Fundação do setor de marketplaces do zero <span class="metric">(0→1)</span></li>
+            <li>Descoberta e análise de potenciais produtos para expansão do catálogo da loja</li>
             <li>Estratégia de precificação e gestão do ciclo de vida dos produtos</li>
             <li>Processos escaláveis com alinhamento entre compras, estoque e logística</li>
           </ul>
@@ -688,43 +691,47 @@
 
       <div class="skills-grid">
         <div class="skill-cat">
-          <h3>Discovery</h3>
+          <h3>Discovery &amp; Experimentação</h3>
           <ul>
-            <li>Entrevistas com usuários</li>
-            <li>Opportunity Tree</li>
-            <li>Benchmarking</li>
-            <li>Mapeamento de jornada</li>
-            <li>SWOT Analysis</li>
             <li>Validação de hipóteses</li>
+            <li>Testes A/B &amp; Sequenciais</li>
+            <li>Benchmarking de concorrentes</li>
+            <li>Descoberta de produtos &amp; catálogo</li>
+            <li>Mapeamento de gargalos</li>
+            <li>Opportunity Tree</li>
           </ul>
         </div>
         <div class="skill-cat">
-          <h3>Delivery</h3>
+          <h3>Delivery &amp; Gestão</h3>
           <ul>
-            <li>Backlog & User Stories</li>
-            <li>Scrum / Kanban</li>
-            <li>Priorização RICE/ICE</li>
-            <li>OKRs & KRs</li>
-            <li>Sprint Planning</li>
+            <li>Sprints (Review &amp; Retro)</li>
+            <li>Backlog &amp; Critérios de Aceite</li>
+            <li>Priorização RICE / ICE</li>
+            <li>OKRs &amp; Marcos de Entrega</li>
+            <li>Kanban &amp; Roadmaps</li>
+            <li>Diário de Decisões</li>
           </ul>
         </div>
         <div class="skill-cat">
-          <h3>Data</h3>
+          <h3>Data &amp; Métricas</h3>
           <ul>
-            <li>Google Analytics</li>
-            <li>Power BI</li>
-            <li>Excel Avançado</li>
+            <li>Funil (CTR, UV, Carrinho)</li>
+            <li>Efeito Líquido &amp; DiD</li>
+            <li>Métricas de Guardrail</li>
+            <li>Saúde da Conta (Shopee)</li>
+            <li>Excel Avançado &amp; Power BI</li>
             <li>Supabase</li>
           </ul>
         </div>
         <div class="skill-cat">
-          <h3>Ferramentas</h3>
+          <h3>Ferramentas &amp; IA</h3>
           <ul>
-            <li>Jira / Trello</li>
-            <li>Antigravity</li>
-            <li>Lovable / Cursor</li>
-            <li>N8N</li>
-            <li>Meta Ads</li>
+            <li>Antigravity / Lovable / Cursor</li>
+            <li>Gemini / Claude / Groq</li>
+            <li>Google Flow (vídeos com IA)</li>
+            <li>Shopee Seller Center &amp; Magis5</li>
+            <li>ERP Sankhya &amp; Bling</li>
+            <li>Jira / ClickUp / Trello / GitHub</li>
           </ul>
         </div>
       </div>

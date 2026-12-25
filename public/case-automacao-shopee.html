@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Case Zapee · Pipeline de Automação Shopee — Thalgy Lino</title>
-<meta name="description" content="Case do Zapee (Pipeline de Automação Shopee): sistema integrado de 6 agentes autônomos com RPA Playwright, IA Multimodal e Supabase para operação de e-commerce via ERP Sankhya, Magis5 e Shopee.">
+<title>Case Zapee · Central de Inteligência, Experimentação &amp; Operação — Thalgy Lino</title>
+<meta name="description" content="Case do Zapee: Central de Inteligência, Experimentação e Operação para Marketplaces (Shopee) com 4 módulos integrados — Radar Executivo, Diário de Testes (A/B e sequenciais), Cockpit &amp; Esteira e Agentes IA/RPA.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
     --accent:#3A5A78;
     --accent-soft:#DCE6EC;
     --line:#D9DBD3;
-    --maxw:760px;
+    --maxw:840px;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -41,7 +41,7 @@
   a:hover{text-decoration:underline;}
   a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
   .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
-  p{margin:0 0 1.1em; color:var(--ink-soft); max-width:62ch;}
+  p{margin:0 0 1.1em; color:var(--ink-soft); max-width:66ch;}
 
   header{
     position:sticky; top:0; z-index:20;
@@ -67,8 +67,8 @@
     display:inline-block; font-size:.82rem; color:var(--accent);
     letter-spacing:.04em; text-transform:uppercase; margin-bottom:16px;
   }
-  .hero h1{font-size:clamp(2rem,4.5vw,3rem); max-width:20ch;}
-  .hero p.lede{font-size:1.1rem; max-width:56ch; color:var(--ink-soft);}
+  .hero h1{font-size:clamp(2rem,4.5vw,3rem); max-width:22ch;}
+  .hero p.lede{font-size:1.08rem; max-width:62ch; color:var(--ink-soft);}
 
   section{padding:56px 0; border-bottom:1px solid var(--line);}
   .section-label{
@@ -114,81 +114,154 @@
     background:var(--paper-alt);
     border-left:3px solid var(--accent);
     padding:20px 22px;
-    margin:0 0 28px;
+    margin:0 0 24px;
   }
-  .summary p{margin:0; color:var(--ink-soft);}
+  .summary p{margin:0; color:var(--ink-soft); max-width:none;}
 
-  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
-  .block h3{font-size:1.05rem; margin-bottom:.5em;}
-  .block p{font-size:.96rem;}
-
-  .agents-intro{margin-bottom:28px;}
-  .agents-list{
-    display:flex;
-    flex-direction:column;
-    gap:20px;
-    margin:0 0 12px;
-  }
-  .agent-item{
+  /* Loop visual de 4 etapas */
+  .loop-strip{
     display:grid;
-    grid-template-columns:112px 1fr;
-    gap:22px;
-    align-items:start;
-    padding:20px;
+    grid-template-columns:repeat(4, 1fr);
+    gap:10px;
+    margin-top:24px;
+  }
+  .loop-step{
     background:var(--paper-alt);
     border:1px solid var(--line);
     border-radius:2px;
+    padding:14px 14px;
+    position:relative;
   }
-  .agent-thumb{
-    width:112px;
-    height:112px;
-    border-radius:4px;
-    border:1px solid var(--line);
-    background:var(--paper);
-    object-fit:cover;
-    display:block;
-  }
-  .agent-content{min-width:0;}
-  .agent-step{
+  .loop-num{
     display:inline-block;
-    font-size:.75rem;
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.05em;
+    color:var(--accent);
+    text-transform:uppercase;
+    margin-bottom:4px;
+  }
+  .loop-step strong{
+    display:block;
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:500;
+    font-size:1rem;
+    color:var(--ink);
+    margin-bottom:4px;
+  }
+  .loop-step span{
+    display:block;
+    font-size:.82rem;
+    color:var(--ink-soft);
+    line-height:1.35;
+  }
+
+  /* Subabas interativas de módulos */
+  .module-tablist{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:8px;
+    margin:24px 0 24px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:12px;
+  }
+  .module-tab{
+    appearance:none;
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:12px 14px;
+    text-align:left;
+    font-family:'IBM Plex Sans',-apple-system,sans-serif;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:border-color .18s ease, background .18s ease, color .18s ease, transform .15s ease;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .module-tab:hover{
+    border-color:var(--accent);
+    color:var(--ink);
+  }
+  .module-tab[aria-selected="true"]{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--paper);
+  }
+  .module-tab .tab-num{
+    font-size:.7rem;
     font-weight:600;
     letter-spacing:.05em;
     text-transform:uppercase;
-    color:var(--accent);
-    background:var(--accent-soft);
-    border:1px solid var(--accent);
-    border-radius:2px;
-    padding:2px 8px;
-    margin-bottom:8px;
+    opacity:.75;
   }
-  .agent-content h3{
-    font-size:1.05rem;
-    margin:0 0 .45em;
+  .module-tab[aria-selected="true"] .tab-num{
+    color:var(--accent-soft);
+    opacity:1;
   }
-  .agent-content p{
-    font-size:.96rem;
-    margin:0 0 .65em;
-    max-width:none;
-  }
-  .agent-io{
-    font-size:.84rem;
-    color:var(--ink-soft);
-    border-top:1px solid var(--line);
-    padding-top:8px;
-    margin:0;
-  }
-  .agent-io strong{
-    color:var(--ink);
+  .module-tab .tab-name{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1rem;
     font-weight:500;
+    line-height:1.2;
+  }
+  .module-tab .tab-sub{
+    font-size:.76rem;
+    opacity:.78;
+    line-height:1.25;
   }
 
-  /* Galeria de telas do sistema Zapee */
-  .screens-grid{
+  .module-panel{
+    display:none;
+    animation:panelFade .22s ease;
+  }
+  .module-panel.active{
+    display:block;
+  }
+  @keyframes panelFade{
+    from{opacity:0; transform:translateY(6px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .panel-header{
+    margin-bottom:20px;
+  }
+  .panel-header h3{
+    font-size:clamp(1.25rem,2.4vw,1.55rem);
+    margin-bottom:6px;
+  }
+  .panel-header p{
+    margin:0;
+    max-width:68ch;
+  }
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:20px 28px; margin-top:24px;}
+  .feature-card{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:16px 18px;
+  }
+  .feature-card h4{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1.02rem;
+    font-weight:500;
+    color:var(--ink);
+    margin:0 0 6px;
+  }
+  .feature-card p{
+    font-size:.92rem;
+    margin:0;
+    max-width:none;
+    line-height:1.55;
+  }
+  .block h3{font-size:1.05rem; margin-bottom:.5em;}
+  .block p{font-size:.96rem;}
+
+  .screens-stack{
     display:grid;
     grid-template-columns:1fr;
-    gap:28px;
-    margin-top:24px;
+    gap:20px;
   }
   .screen-figure{
     margin:0;
@@ -204,6 +277,7 @@
     cursor:zoom-in;
     border-bottom:1px solid var(--line);
     background:#0B0E17;
+    position:relative;
   }
   .screen-btn img{
     display:block;
@@ -212,22 +286,94 @@
     transition:opacity .15s ease;
   }
   .screen-btn:hover img{opacity:.94;}
+  .screen-hint{
+    position:absolute;
+    right:12px;
+    bottom:12px;
+    background:rgba(18,20,26,.78);
+    color:#F6F7F5;
+    font-size:.74rem;
+    padding:4px 9px;
+    border-radius:2px;
+    border:1px solid rgba(255,255,255,.18);
+    pointer-events:none;
+  }
   .screen-caption{
-    padding:16px 20px;
+    padding:14px 18px;
   }
   .screen-caption strong{
     display:block;
     font-family:'Fraunces',Georgia,serif;
     font-weight:500;
-    font-size:1rem;
+    font-size:.98rem;
     color:var(--ink);
-    margin-bottom:4px;
+    margin-bottom:3px;
   }
   .screen-caption span{
     display:block;
-    font-size:.9rem;
+    font-size:.88rem;
     color:var(--ink-soft);
     line-height:1.5;
+  }
+
+  /* Agentes compactos dentro da aba 04 */
+  .agents-list{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    margin:24px 0 4px;
+  }
+  .agent-item{
+    display:grid;
+    grid-template-columns:96px 1fr;
+    gap:18px;
+    align-items:start;
+    padding:16px 18px;
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+  }
+  .agent-thumb{
+    width:96px;
+    height:96px;
+    border-radius:4px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    object-fit:cover;
+    display:block;
+  }
+  .agent-content{min-width:0;}
+  .agent-step{
+    display:block;
+    font-size:.76rem;
+    font-weight:600;
+    letter-spacing:.02em;
+    color:var(--accent);
+    margin-bottom:4px;
+  }
+  .agent-content h4{
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:500;
+    font-size:1.02rem;
+    margin:0 0 .35em;
+    color:var(--ink);
+  }
+  .agent-content p{
+    font-size:.92rem;
+    margin:0 0 .55em;
+    max-width:none;
+    line-height:1.5;
+  }
+  .agent-io{
+    font-size:.82rem;
+    color:var(--ink-soft);
+    border-top:1px solid var(--line);
+    padding-top:7px;
+    margin:0;
+  }
+  .agent-io strong{
+    color:var(--ink);
+    font-weight:500;
   }
 
   /* Lightbox Modal */
@@ -290,7 +436,7 @@
 
   .quote{
     font-family:'Fraunces',serif; font-size:1.25rem; line-height:1.35;
-    color:var(--ink); margin:32px 0 16px; max-width:48ch;
+    color:var(--ink); margin:32px 0 8px; max-width:52ch;
   }
 
   .cta{
@@ -311,12 +457,14 @@
   }
   footer p{margin:0 0 .4em;}
 
-  @media (max-width:640px){
+  @media (max-width:720px){
+    .metrics-strip{grid-template-columns:1fr 1fr;}
+    .loop-strip{grid-template-columns:1fr 1fr;}
+    .module-tablist{grid-template-columns:1fr 1fr;}
     .grid-2{grid-template-columns:1fr;}
     .tech-list{grid-template-columns:1fr;}
-    .metrics-strip{grid-template-columns:1fr 1fr;}
-    .agent-item{grid-template-columns:1fr; gap:14px;}
-    .agent-thumb{width:96px; height:96px;}
+    .agent-item{grid-template-columns:1fr; gap:12px;}
+    .agent-thumb{width:84px; height:84px;}
   }
 </style>
 </head>
@@ -332,36 +480,36 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow">Case de Operações, IA &amp; RPA · 2026</span>
-      <h1>Zapee <span style="color:var(--accent);">·</span> Pipeline de Automação Shopee</h1>
-      <p class="lede">Sistema oficial integrado de 6 agentes especializados que automatiza a operação ponta a ponta de catálogo para e-commerce: mineração de grades no ERP Sankhya, coleta e padronização de fotos, enriquecimento com IA multimodal e banco Supabase, publicação assistida via RPA na Magis5, auditoria executiva de funil e atualização direta no Shopee Seller Center.</p>
+      <span class="eyebrow">Case de Produto, Experimentação &amp; Operações · 2026</span>
+      <h1>Zapee <span style="color:var(--accent);">·</span> Central de Inteligência &amp; Experimentação</h1>
+      <p class="lede">Plataforma própria para gestão ponta a ponta de operações em marketplaces (Shopee): combina monitoramento executivo de saúde da conta (<strong>Radar</strong>), governança de testes A/B e sequenciais com controle causal (<strong>Diário</strong>), orquestração operacional de catálogo (<strong>Cockpit</strong>) e uma camada de execução automatizada com IA multimodal e RPA (<strong>Agentes 00 → 04</strong>).</p>
       <div class="case-tags">
-        <span class="tag status">Em desenvolvimento / Operacional</span>
-        <span class="tag">Zapee Suite</span>
+        <span class="tag status">Em produção / Operacional</span>
+        <span class="tag">Central de Inteligência E-commerce</span>
+        <span class="tag">Experimentação (A/B &amp; DiD)</span>
+        <span class="tag">Radar de Saúde Shopee</span>
+        <span class="tag">IA Multimodal (Gemini / Groq)</span>
         <span class="tag">RPA (Playwright)</span>
-        <span class="tag">IA Multimodal (Gemini 2.5 Flash / Groq)</span>
         <span class="tag">PostgreSQL / Supabase</span>
-        <span class="tag">Sharp.js</span>
-        <span class="tag">ERP Sankhya &amp; Hub Magis5</span>
         <span class="tag">Docker &amp; Node.js</span>
       </div>
 
-      <div class="metrics-strip" aria-label="Métricas operacionais consolidadas no Zapee">
+      <div class="metrics-strip" aria-label="Métricas consolidadas do Zapee">
         <div class="metric-box">
-          <div class="metric-val">75</div>
-          <div class="metric-lbl">Planilhas de lotes mineradas via ERP Sankhya</div>
+          <div class="metric-val">4</div>
+          <div class="metric-lbl">Módulos integrados (Radar, Diário, Cockpit e Agentes)</div>
         </div>
         <div class="metric-box">
-          <div class="metric-val">4.970</div>
-          <div class="metric-lbl">Fotos oficiais baixadas e tratadas em 820 pastas</div>
+          <div class="metric-val">14</div>
+          <div class="metric-lbl">Experimentos ativos no Diário (A/B pareados e sequenciais)</div>
         </div>
         <div class="metric-box">
           <div class="metric-val">276</div>
-          <div class="metric-lbl">Produtos enriquecidos com IA, SEO e ficha técnica</div>
+          <div class="metric-lbl">Produtos enriquecidos com IA, SEO e banco Supabase</div>
         </div>
         <div class="metric-box">
-          <div class="metric-val">499</div>
-          <div class="metric-lbl">Screenshots de auditoria RPA e 64 anúncios publicados</div>
+          <div class="metric-val">4.970</div>
+          <div class="metric-lbl">Fotos padronizadas e 499 comprovantes de auditoria RPA</div>
         </div>
       </div>
     </div>
@@ -369,111 +517,269 @@
 
   <section>
     <div class="wrap">
-      <span class="section-label">O problema operacional</span>
-      <h2>O gargalo do cadastro manual em escala</h2>
+      <span class="section-label">A evolução do produto</span>
+      <h2>De esteira de automação a central de decisão</h2>
       <div class="summary">
-        <p>Cadastrar dezenas ou centenas de novos produtos em marketplaces é um processo lento, repetitivo e vulnerável a erros: consultar códigos de variações no ERP, redimensionar fotos uma a uma, preencher planilhas, redigir títulos com SEO e digitar formulários complexos no hub de integração e na Shopee.</p>
+        <p><strong>v1 → v2:</strong> O Zapee nasceu para eliminar o gargalo do cadastro manual de catálogo (5 agentes RPA/IA). À medida que a operação ganhou escala, ficou claro que <em>publicar mais rápido</em> não era suficiente — era preciso proteger a saúde da conta em tempo real e provar com dados se cada otimização realmente gerava conversão.</p>
       </div>
-      <p>Vivenciando a rotina de operações e e-commerce na prática, desenvolvi o <strong>Zapee</strong>: uma esteira modular em que robôs de navegação e visão computacional assumem o trabalho mecânico pesado, mantendo governança visual, banco de dados sincronizado e aprovação humana antes da publicação final.</p>
-    </div>
-  </section>
+      <p>Na versão atual, o <strong>core do produto</strong> passou a ser visibilidade, governança e validação de hipóteses. Os agentes continuam ativos, mas agora como a <strong>camada de execução sob demanda</strong> acionada por um ciclo fechado de decisão:</p>
 
-  <section id="agentes">
-    <div class="wrap">
-      <span class="section-label">Agentes</span>
-      <h2>A esteira de 6 agentes do Zapee (00 → 05)</h2>
-      <p class="agents-intro">Desenhei a arquitetura com responsabilidade única por etapa: cada agente executa uma missão isolada na ordem <strong>00 → 05</strong>, consumindo a entrega validada do agente anterior e gerando artefatos auditáveis para o próximo passo.</p>
-
-      <div class="agents-list">
-        <article class="agent-item">
-          <img class="agent-thumb" src="/agents/indiana-jones.png" alt="Agente 00 — Indiana Jones · Scout ERP" loading="lazy">
-          <div class="agent-content">
-            <span class="agent-step">Agente 00 · agent0-sankhya</span>
-            <h3>Indiana Jones • Scout ERP</h3>
-            <p>Acessa o ERP Sankhya Web via Playwright, pesquisa SKUs pai individuais ou coleções completas (ex.: <em>ArmorX</em>, <em>São Bento</em>), aplica filtro inteligente de modalidade (<code>full</code>, <code>standard</code> ou <code>all</code>), expande todas as variações/tamanhos com deduplicação por código interno e gera a planilha de entrada formatada.</p>
-            <div class="agent-io"><strong>Recebe:</strong> SKUs pai ou nome da coleção → <strong>Entrega:</strong> planilha .xlsx deduplicada com variações e códigos ERP (75 planilhas geradas).</div>
-          </div>
-        </article>
-
-        <article class="agent-item">
-          <img class="agent-thumb" src="/agents/peter-parker.png" alt="Agente 01 — Peter Parker · Coletor &amp; Fotos" loading="lazy">
-          <div class="agent-content">
-            <span class="agent-step">Agente 01 · agent1-scraper</span>
-            <h3>Peter Parker • Coletor &amp; Fotos</h3>
-            <p>Lê planilhas legadas (<code>.xls</code> BIFF8) e modernas (<code>.xlsx</code>) inspecionando a cor hexadecimal real das células (ex.: <code>#D1FAE5</code>), varre múltiplos domínios Shopify da marca para baixar fotos em alta resolução (1200×1200) e padroniza os arquivos em JPEG com <strong>Sharp.js</strong>.</p>
-            <div class="agent-io"><strong>Recebe:</strong> planilha de lote → <strong>Entrega:</strong> 820 pastas de fotos padronizadas por SKU (4.970 imagens) e CSV sincronizado.</div>
-          </div>
-        </article>
-
-        <article class="agent-item">
-          <img class="agent-thumb" src="/agents/mago.png" alt="Agente 02 — Mago · IA Vision &amp; SEO" loading="lazy">
-          <div class="agent-content">
-            <span class="agent-step">Agente 02 · agent2-enricher</span>
-            <h3>Mago • IA Vision &amp; SEO</h3>
-            <p>Analisa fotos e dados brutos com IA multimodal (<strong>Gemini 2.5 Flash / Groq Qwen</strong>), calcula <em>SEO Score</em> (0–100) e gera títulos otimizados (60–120 caracteres), descrições escaneáveis e fichas técnicas. Conta também com o <strong>Gerador Multi-Modelo (Estrutura 1)</strong> — unificando múltiplos modelos × grade <code>PP–G2</code> em um único anúncio pai —, criador de Kits/Combos e sincronização automática com banco <strong>PostgreSQL / Supabase</strong>.</p>
-            <div class="agent-io"><strong>Recebe:</strong> fotos + dados brutos → <strong>Entrega:</strong> 276 fichas estruturadas (JSON + tabela <code>produtos_shopee</code> no Supabase).</div>
-          </div>
-        </article>
-
-        <article class="agent-item">
-          <img class="agent-thumb" src="/agents/wall-e.png" alt="Agente 03 — Wall-E · RPA Magis5" loading="lazy">
-          <div class="agent-content">
-            <span class="agent-step">Agente 03 · agent3-rpa-magis5</span>
-            <h3>Wall-E • RPA Magis5</h3>
-            <p>Executa validação de pré-voo (<em>checkpoint</em> de integridade e fallback de preços), preenche o anúncio completo no hub Magis5 via Playwright (árvore de categorias de 4 níveis, 18+ atributos, códigos ERP e fotos sem miniaturas duplicadas) e aguarda aprovação humana antes de publicar. Inclui também o módulo <strong>Draft Fixer</strong>, que localiza rascunhos com grade incompleta na Magis5 e reconstrói todas as variações automaticamente.</p>
-            <div class="agent-io"><strong>Recebe:</strong> ficha enriquecida + fotos → <strong>Entrega:</strong> 64 anúncios publicados e 499 screenshots de auditoria na Magis5.</div>
-          </div>
-        </article>
-
-        <article class="agent-item">
-          <img class="agent-thumb" src="/agents/sherlock-holmes.png" alt="Agente 04 — Sherlock Holmes · Auditor da Esteira" loading="lazy">
-          <div class="agent-content">
-            <span class="agent-step">Agente 04 · agent4-diagnostician</span>
-            <h3>Sherlock Holmes • Auditor &amp; Relator Executivo</h3>
-            <p>Inspeciona logs e screenshots de erro para classificar a causa-raiz das rejeições (categoria, marca, atributo ou limite de imagens) com correção automática em 1 clique. Opera também o <strong>Relator Executivo da Esteira</strong> (<code>pipeline_reporter.mjs</code>), consolidando o funil SKU a SKU desde o ERP até a publicação e apontando automaticamente o gargalo atual da operação.</p>
-            <div class="agent-io"><strong>Recebe:</strong> logs, JSONs e screenshots de falha → <strong>Entrega:</strong> diagnóstico da causa-raiz, auto-fix em lote e painel executivo do funil.</div>
-          </div>
-        </article>
-
-        <article class="agent-item">
-          <img class="agent-thumb" src="/agents/sonic.png" alt="Agente 05 — Sonic · Importador Shopee" loading="lazy">
-          <div class="agent-content">
-            <span class="agent-step">Agente 05 · agent5-shopee-attributes</span>
-            <h3>Sonic • Importador Shopee</h3>
-            <p>Acessa diretamente o Shopee Seller Center via Playwright com perfil de sessão persistente pós-2FA, audita ao vivo todo o catálogo ativo da loja para mapear fichas técnicas vazias ou categorias incorretas e preenche/atualiza os atributos obrigatórios e recomendados diretamente na Shopee, salvando com screenshot de comprovação.</p>
-            <div class="agent-io"><strong>Recebe:</strong> planilha/JSON + anúncio existente no Seller Center → <strong>Entrega:</strong> atributos técnicos preenchidos e auditados na Shopee (247 fichas validadas).</div>
-          </div>
-        </article>
+      <div class="loop-strip" aria-label="Ciclo fechado operacional do Zapee">
+        <div class="loop-step">
+          <span class="loop-num">01 · Radar</span>
+          <strong>Monitorar</strong>
+          <span>Saúde da conta, prazos de envio, pedidos não concluídos, ruptura de estoque e alertas de risco.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">02 · Diário</span>
+          <strong>Experimentar</strong>
+          <span>Testes A/B e sequenciais, DiD, efeito líquido e decisões auditáveis.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">03 · Cockpit</span>
+          <strong>Orquestrar</strong>
+          <span>Disparo de lotes, funil SKU a SKU e checkpoint de aprovação humana.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">04 · Agentes</span>
+          <strong>Executar</strong>
+          <span>Motor IA + RPA (00 → 04) que aplica mudanças e audita em escala.</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="interfaces">
+  <section id="modulos">
     <div class="wrap">
-      <span class="section-label">Interfaces do sistema</span>
-      <h2>O Zapee em operação real</h2>
-      <p>Para orquestrar os 6 robôs sem depender de terminais manuais, construí uma suíte web completa (<em>Mission Control</em>) com workspaces dedicados por agente, disparo de lotes, monitoramento de logs em tempo real e funil executivo de auditoria. Clique em qualquer tela para ampliar:</p>
+      <span class="section-label">Arquitetura por Módulos</span>
+      <h2>Explore cada aba do Zapee</h2>
+      <p>Navegue pelas 4 subabas abaixo para conhecer as telas reais, responsabilidades e decisões de produto de cada módulo. Clique em qualquer imagem para ampliar.</p>
 
-      <div class="screens-grid">
-        <figure class="screen-figure">
-          <button type="button" class="screen-btn" data-full="/zapee/zapee-painel.png" data-caption="Workspace Central do Zapee — Navegação lateral entre a esteira de robôs, disparo direto de lotes no Sankhya ERP e integrações com Magis5 e Shopee Seller Center.">
-            <img src="/zapee/zapee-painel.png" alt="Painel Central do sistema Zapee com menu lateral de agentes e ferramentas" loading="lazy">
-          </button>
-          <figcaption class="screen-caption">
-            <strong>1. Workspace Central &amp; Orquestrador de Agentes (Mission Control)</strong>
-            <span>Interface unificada com barra lateral para alternar entre os workspaces dedicados de cada agente, edição em massa, terminal em tempo real e atalhos para o Magis5 Hub e Shopee Seller Center.</span>
-          </figcaption>
-        </figure>
+      <div class="module-tablist" role="tablist" aria-label="Módulos do Zapee">
+        <button type="button" class="module-tab" role="tab" id="tab-radar" aria-selected="true" aria-controls="panel-radar" data-target="panel-radar">
+          <span class="tab-num">Módulo 01</span>
+          <span class="tab-name">Radar Executivo</span>
+          <span class="tab-sub">Saúde da conta &amp; alertas</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" id="tab-diario" aria-selected="false" aria-controls="panel-diario" data-target="panel-diario">
+          <span class="tab-num">Módulo 02</span>
+          <span class="tab-name">Diário de Testes</span>
+          <span class="tab-sub">14 experimentos A/B &amp; DiD</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" id="tab-cockpit" aria-selected="false" aria-controls="panel-cockpit" data-target="panel-cockpit">
+          <span class="tab-num">Módulo 03</span>
+          <span class="tab-name">Cockpit &amp; Esteira</span>
+          <span class="tab-sub">Orquestração de lotes</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" id="tab-agentes" aria-selected="false" aria-controls="panel-agentes" data-target="panel-agentes">
+          <span class="tab-num">Módulo 04</span>
+          <span class="tab-name">Agentes IA &amp; RPA</span>
+          <span class="tab-sub">Camada de execução 00→04</span>
+        </button>
+      </div>
 
-        <figure class="screen-figure">
-          <button type="button" class="screen-btn" data-full="/zapee/zapee-esteira.png" data-caption="Painel Executivo da Esteira (Agente 4) — Visão consolidada do lote ativo, diagnóstico automático de gargalo e funil SKU a SKU.">
-            <img src="/zapee/zapee-esteira.png" alt="Painel Executivo da Esteira gerado pelo Agente 4 com métricas e funil SKU a SKU" loading="lazy">
-          </button>
-          <figcaption class="screen-caption">
-            <strong>2. Painel Executivo da Esteira &amp; Detector de Gargalos (Agente 04)</strong>
-            <span>Consolida os números reais da operação (75 planilhas, 4.970 fotos salvas, 276 produtos enriquecidos e 499 comprovantes RPA), identifica onde a fila está represada e rastreia o status individual de cada SKU Pai.</span>
-          </figcaption>
-        </figure>
+      <!-- PANEL 01: RADAR EXECUTIVO -->
+      <div class="module-panel active" role="tabpanel" id="panel-radar" aria-labelledby="tab-radar">
+        <div class="panel-header">
+          <h3>Radar Executivo · Torre de Saúde &amp; Risco</h3>
+          <p>Visão executiva em semáforo que reúne os indicadores críticos da loja na Shopee e impede que testes ou campanhas comprometam prazos de envio, reputação ou ruptura de estoque.</p>
+        </div>
+
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/zapee/zapee-radar.png" data-caption="Radar Executivo do Zapee — Semáforo em tempo real de prazos e atrasos de envio, cancelamentos negados e pedidos não concluídos, regras da conta, pré-encomenda/ruptura de estoque e Placar Visual de Testes &amp; Campanhas. (Dados fictícios para preservar a privacidade da empresa.)">
+              <img src="/zapee/zapee-radar.png" alt="Tela do Radar Executivo do Zapee mostrando semáforos de saúde da conta Shopee e placar visual de testes">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Radar Executivo (interface real · dados fictícios)</strong>
+              <span>Consolida indicadores de frescor por coleta, prioridades do dia, alertas de ruptura de estoque e placar rápido das frentes de experimentação e campanhas. <em>Os dados exibidos na imagem são fictícios para preservar a privacidade da empresa.</em></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Semáforo de Envios, Prazos &amp; Atrasos</h4>
+            <p>Monitora pedidos atrasados, vencimentos do dia, tempo de preparo e a taxa de envio atrasado com travas automáticas antes do limite da Shopee (<code>&lt; 5%</code>).</p>
+          </div>
+          <div class="feature-card">
+            <h4>Cancelamentos Negados &amp; Pedidos Não Concluídos</h4>
+            <p>Acompanha a taxa de cancelamentos e pedidos não entregues (limite <code>&lt; 8%</code>), violações ativas, anúncios com alcance reduzido, pontos de penalidade e protocolos abertos com o suporte.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Pré-encomenda &amp; Ruptura de Estoque</h4>
+            <p>Controla o percentual de pré-encomenda frente ao limite da plataforma (<code>20%</code>) e alerta precocemente sobre SKUs críticos (<code>&lt; 5 un.</code>) para evitar ruptura de estoque.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Placar Visual &amp; Agenda de Check-ins</h4>
+            <p>Reúne o acompanhamento das frentes de testes e campanhas ativas em uma visão única, indicando a atualização dos dados e os próximos marcos de revisão.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 02: DIÁRIO DE TESTES -->
+      <div class="module-panel" role="tabpanel" id="panel-diario" aria-labelledby="tab-diario">
+        <div class="panel-header">
+          <h3>Diário de Testes · Experimentação &amp; Validação Causal</h3>
+          <p>O núcleo de Growth do Zapee: registra hipóteses, compara períodos pré vs. pós descontando a sazonalidade da loja e documenta cada decisão com rigor estatístico e histórico exportável.</p>
+        </div>
+
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/zapee/zapee-diario.png" data-caption="Diário de Decisões &amp; Relatório de Testes — KPIs consolidados, efeito líquido contra a loja (Δ% Lote − Δ% Loja), limpeza automática de SKUs sem estoque e comparador Passado × Presente. (Dados fictícios para preservar a privacidade da empresa.)">
+              <img src="/zapee/zapee-diario.png" alt="Tela do Diário de Decisões e Relatório de Testes do Zapee com comparador pré vs pós e efeito líquido contra a loja" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Diário de Decisões &amp; Relatório Vivo de Testes (interface real · dados fictícios)</strong>
+              <span>Permite alternar entre janelas (<code>Pareado</code>, <code>28d</code>, <code>7d</code>), excluir SKUs zerados da média, comparar o lote contra o desempenho da loja e registrar decisões estruturadas. <em>Os dados exibidos na imagem são fictícios para preservar a privacidade da empresa.</em></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>14 Experimentos Ativos (A/B &amp; Sequenciais)</h4>
+            <p>Combina <strong>testes A/B pareados</strong> (grupo teste vs. controle) e <strong>testes sequenciais controlados</strong> em marcos fixos (<code>D+7</code> e <code>D+14</code>), excluindo sempre o Dia 0 de transição.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Protocolo de 5 Campos &amp; Limpeza de Estoque</h4>
+            <p>Toda leitura valida: (1) Data/Marco, (2) exclusão de SKUs zerados, (3) Descoberta vs. Loja, (4) Interesse/Venda e (5) Fator Externo &amp; Veredito (<em>Escalar, Manter, Ajustar, Reverter, Observar</em>).</p>
+          </div>
+          <div class="feature-card">
+            <h4>Inferência Causal &amp; Anti-Peeking</h4>
+            <p>Desconta sazonalidade e períodos promocionais via efeito líquido (<code>Δ% Lote − Δ% Loja</code>) e <strong>DiD (Diferença em Diferenças)</strong> com <code>α = 0,10</code>, <code>power = 0,80</code>, leitura de IC 90% e guardrails de cancelamento e ticket médio.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Registro Auditável &amp; Rollback Automatizado</h4>
+            <p>Cada frente (títulos, capas, descrições ou vitrine) gera histórico estruturado com disciplina <em>anti-peeking</em> antes de declarar vencedor e backup + rollback automatizado quando um teste é cancelado.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 03: COCKPIT & ESTEIRA -->
+      <div class="module-panel" role="tabpanel" id="panel-cockpit" aria-labelledby="tab-cockpit">
+        <div class="panel-header">
+          <h3>Cockpit &amp; Esteira · Orquestração Operacional</h3>
+          <p>Painel de controle que transforma hipóteses e lotes de catálogo em execução coordenada, com rastreio SKU a SKU, progresso ao vivo e aprovação humana antes da publicação.</p>
+        </div>
+
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/zapee/zapee-cockpit.png" data-caption="Cockpit da Esteira Shopee — Disparo de lotes, barra de progresso visual em tempo real e matriz de acompanhamento SKU a SKU entre Scout, Fotos, IA &amp; SEO, Magis5 e Auditor. (Dados fictícios para preservar a privacidade da empresa.)">
+              <img src="/zapee/zapee-cockpit.png" alt="Tela do Cockpit da Esteira Shopee no Zapee com matriz SKU a SKU e status em tempo real" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>1. Cockpit Operacional em Tempo Real (dados fictícios)</strong>
+              <span>Acompanha cada SKU nas 5 etapas da esteira com estados claros (<code>OK</code>, <code>Rodando</code>, <code>Aprovar</code>, <code>Fila</code>) e atalho direto para logs e intervenção rápida. <em>Os dados exibidos na imagem são fictícios para preservar a privacidade da empresa.</em></span>
+            </figcaption>
+          </figure>
+
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/zapee/zapee-esteira.png" data-caption="Painel Executivo da Esteira (Agente 4) — Diagnóstico automático de gargalo, indicadores consolidados dos agentes e funil SKU a SKU.">
+              <img src="/zapee/zapee-esteira.png" alt="Painel Executivo da Esteira com diagnóstico automático de gargalo e funil de conversão" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>2. Funil Executivo &amp; Detector de Gargalos</strong>
+              <span>Consolida o volume real da operação (75 planilhas, 4.970 fotos, 276 produtos enriquecidos e 499 comprovantes RPA) e aponta exatamente onde a fila está represada.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Orquestração de Lotes em 1 Clique</h4>
+            <p>Dispara buscas no ERP, tratamento de imagens, enriquecimento e publicação sem depender de comandos manuais em terminal.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Funil Executivo SKU a SKU</h4>
+            <p>Rastreia o avanço individual de cada SKU pai desde a mineração até o anúncio ativo, destacando gargalos com transparência.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Checkpoint Pré-Voo &amp; Human-in-the-Loop</h4>
+            <p>Valida integridade de preços, categorias e variações automaticamente, pausando para aprovação humana antes da publicação final.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Diagnóstico &amp; Resolução de Pendências</h4>
+            <p>Centraliza falhas de validação e aplica correções em lote com registro de screenshots e histórico auditável.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 04: AGENTES IA & RPA -->
+      <div class="module-panel" role="tabpanel" id="panel-agentes" aria-labelledby="tab-agentes">
+        <div class="panel-header">
+          <h3>Agentes IA &amp; RPA (00 → 04) · Camada de Execução</h3>
+          <p>Antes o único foco do sistema, os 5 agentes hoje atuam como o <strong>motor de execução sob demanda</strong> acionado pelo Cockpit e pelo Diário — com workspace dedicado em formato de chat e responsabilidade única por etapa.</p>
+        </div>
+
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/zapee/zapee-chat.png" data-caption="Workspace de Conversas &amp; Agentes do Zapee — Sala dos Agentes integrada e chats dedicados (Indiana Jones, Peter Parker, Mago, Wall-E e Sherlock Holmes) com ações rápidas em 1 clique.">
+              <img src="/zapee/zapee-chat.png" alt="Interface de chat dos agentes especializados do Zapee com ações rápidas" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Workspace Conversacional dos Agentes</strong>
+              <span>Permite acionar cada robô individualmente ou acompanhar toda a esteira na <em>Sala dos Agentes</em>, com botões de ação rápida e filtros por execução/erro.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="agents-list">
+          <article class="agent-item">
+            <img class="agent-thumb" src="/agents/indiana-jones.png" alt="Agente 00 — Indiana Jones · Scout ERP" loading="lazy">
+            <div class="agent-content">
+              <span class="agent-step">Agente 00 · agent0-sankhya</span>
+              <h4>Indiana Jones • Scout ERP</h4>
+              <p>Acessa o ERP Sankhya Web via Playwright, pesquisa SKUs pai ou coleções completas, aplica filtro de modalidade (<code>full</code>, <code>standard</code>, <code>all</code>), expande variações com deduplicação e gera a planilha de lote.</p>
+              <div class="agent-io"><strong>Entrega:</strong> planilha .xlsx deduplicada com códigos ERP (75 planilhas geradas).</div>
+            </div>
+          </article>
+
+          <article class="agent-item">
+            <img class="agent-thumb" src="/agents/peter-parker.png" alt="Agente 01 — Peter Parker · Coletor &amp; Fotos" loading="lazy">
+            <div class="agent-content">
+              <span class="agent-step">Agente 01 · agent1-scraper</span>
+              <h4>Peter Parker • Coletor &amp; Fotos</h4>
+              <p>Lê planilhas <code>.xls/.xlsx</code> inspecionando cores hexadecimais reais das células, baixa fotos em alta resolução (1200×1200) e padroniza imagens (incluindo enquadramento 3:4 para testes A/B) com <strong>Sharp.js</strong>.</p>
+              <div class="agent-io"><strong>Entrega:</strong> 820 pastas padronizadas por SKU (4.970 imagens tratadas).</div>
+            </div>
+          </article>
+
+          <article class="agent-item">
+            <img class="agent-thumb" src="/agents/mago.png" alt="Agente 02 — Mago · IA Vision &amp; SEO" loading="lazy">
+            <div class="agent-content">
+              <span class="agent-step">Agente 02 · agent2-enricher</span>
+              <h4>Mago • IA Vision &amp; SEO</h4>
+              <p>Analisa fotos e dados brutos com IA multimodal (<strong>Gemini 2.5 Flash / Groq</strong>), gera títulos SEO (60–120 caracteres), títulos alternativos para testes A/B, fichas técnicas, estrutura Multi-Modelo (<code>PP–G2</code>) e sincroniza no <strong>Supabase</strong>.</p>
+              <div class="agent-io"><strong>Entrega:</strong> 276 fichas estruturadas (JSON + PostgreSQL / Supabase).</div>
+            </div>
+          </article>
+
+          <article class="agent-item">
+            <img class="agent-thumb" src="/agents/wall-e.png" alt="Agente 03 — Wall-E · RPA Magis5" loading="lazy">
+            <div class="agent-content">
+              <span class="agent-step">Agente 03 · agent3-rpa-magis5</span>
+              <h4>Wall-E • RPA Magis5</h4>
+              <p>Executa checkpoint de pré-voo, preenche o anúncio completo no hub Magis5 via Playwright (categorias, 18+ atributos, códigos ERP e fotos), inclui o módulo <em>Draft Fixer</em> e aguarda aprovação humana antes de publicar.</p>
+              <div class="agent-io"><strong>Entrega:</strong> 64 anúncios publicados e 499 screenshots de auditoria.</div>
+            </div>
+          </article>
+
+          <article class="agent-item">
+            <img class="agent-thumb" src="/agents/sherlock-holmes.png" alt="Agente 04 — Sherlock Holmes · Auditor da Esteira" loading="lazy">
+            <div class="agent-content">
+              <span class="agent-step">Agente 04 · agent4-diagnostician</span>
+              <h4>Sherlock Holmes • Auditor &amp; Relator Executivo</h4>
+              <p>Classifica a causa-raiz de rejeições com correção automática em 1 clique e consolida o funil executivo SKU a SKU, apontando onde a operação está represada.</p>
+              <div class="agent-io"><strong>Entrega:</strong> diagnóstico de causa-raiz, auto-fix em lote e painel executivo do funil.</div>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -481,66 +787,66 @@
   <section>
     <div class="wrap">
       <span class="section-label">A arquitetura</span>
-      <h2>Orquestração, banco de dados e governança</h2>
+      <h2>Governança de dados, experimentação e execução</h2>
       <div class="grid-2">
         <div class="block">
-          <h3>Extração ERP &amp; Padronização Visual</h3>
-          <p>Da mineração automatizada de coleções no <strong>ERP Sankhya</strong> à leitura de cores hexadecimais (BIFF8) e conversão de 4.970 fotos com <strong>Sharp.js</strong>, eliminando gargalos de preparação de catálogo.</p>
+          <h3>Motor de Experimentação &amp; Rollback</h3>
+          <p>Série temporal por lote com filtro em memória, cálculo de efeito líquido contra a loja, suporte a <strong>DiD</strong> e backups estruturados que permitem <strong>rollback automatizado e verificado</strong> quando um teste é cancelado.</p>
         </div>
         <div class="block">
-          <h3>IA Multimodal &amp; Estrutura Multi-Modelo</h3>
-          <p>Visão computacional (<strong>Gemini 2.5 Flash / Groq</strong>) aliada ao gerador de anúncios multi-estampa (<code>PP–G2</code>) e persistência estruturada em banco <strong>PostgreSQL / Supabase</strong>.</p>
+          <h3>Monitores de Saúde &amp; Semáforo</h3>
+          <p>Coletas dedicadas consolidam atrasos de envio, pedidos cancelados ou não concluídos, tempo de preparo, pré-encomenda, violações e alertas de ruptura de estoque, alimentando o <strong>Radar Executivo</strong> com indicador de frescor de dados.</p>
         </div>
         <div class="block">
-          <h3>Publicação Assistida &amp; Draft Fixer</h3>
-          <p>Automação via <strong>Playwright</strong> na <strong>Magis5</strong> com checkpoint pré-voo, correção automática de rascunhos, aprovação humana e injeção direta de atributos no <strong>Shopee Seller Center</strong>.</p>
+          <h3>IA para Catálogo &amp; Histórico Organizado</h3>
+          <p>Uso de IA (<strong>Gemini / Groq</strong>) que analisa fotos e informações dos produtos para gerar títulos e descrições padronizadas, salvando tudo em banco de dados (<strong>Supabase</strong>) junto ao histórico das decisões do Diário para consulta e auditoria.</p>
         </div>
         <div class="block">
-          <h3>Containerização 24/7 &amp; Acesso Remoto</h3>
-          <p>Preparado para operação contínua em VPS Linux via <strong>Docker Compose</strong> (imagem oficial Playwright) e exposição segura do painel web via túneis <strong>Cloudflare / Ngrok</strong>.</p>
+          <h3>Execução Local &amp; Automação Estável</h3>
+          <p>Os robôs de navegação (<strong>Playwright</strong>) rodam localmente a partir do servidor no terminal do meu computador — mantendo sessões de login salvas para Sankhya, Magis5 e Shopee — enquanto a IA e o banco de dados operam na nuvem, com estrutura já preparada para migrar para servidor dedicado no futuro.</p>
         </div>
       </div>
-      <p class="quote">“Eliminar tarefas mecânicas devolve o tempo da equipe para o que realmente importa: estratégia comercial, precificação e atendimento ao cliente.”</p>
+      <p class="quote">“Automatizar tarefas mecânicas foi só o começo. O verdadeiro ganho veio quando o Zapee passou a responder duas perguntas: a operação está saudável agora e o que realmente move a conversão?”</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <span class="section-label">Tecnologias</span>
-      <h2>Stack técnica utilizada no Zapee</h2>
+      <span class="section-label">Ferramentas</span>
+      <h2>Base tecnológica do Zapee</h2>
       <ul class="tech-list">
-        <li>Node.js (ES Modules) &amp; API HTTP REST</li>
-        <li>Playwright (Automação RPA Headless / Headed)</li>
-        <li>Google Gemini 2.5 Flash Vision &amp; Groq (Qwen)</li>
-        <li>PostgreSQL / Supabase (Catálogo &amp; JSONB)</li>
-        <li>Sharp.js (Processamento de 4.900+ fotos)</li>
-        <li>Integração ERP Sankhya, Magis5 &amp; Shopee</li>
-        <li>Docker, Docker Compose &amp; Deploy VPS Linux</li>
-        <li>Mission Control Web &amp; Painel Executivo do Funil</li>
+        <li>Painel Web Local (Node.js) — interface própria rodando no computador</li>
+        <li>Experimentação — Testes A/B, sequenciais, DiD e controle de sazonalidade</li>
+        <li>Monitores Shopee — atrasos, cancelamentos, ruptura de estoque e regras</li>
+        <li>Robôs de Navegação (Playwright) — automação com login salvo no ERP, Magis5 e Shopee</li>
+        <li>IA para Fotos e Textos (Gemini &amp; Groq) — títulos SEO e descrições padronizadas</li>
+        <li>Banco de Dados na Nuvem (Supabase) — catálogo centralizado e histórico</li>
+        <li>Padronização de Imagens — redimensionamento e enquadramento 3:4 automático</li>
+        <li>Estrutura pronta para servidor (Docker) — preparado para rodar na nuvem no futuro</li>
       </ul>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <span class="section-label">Aprendizados &amp; Próximos Passos</span>
-      <h2>Resiliência e engenharia em RPA real</h2>
+      <span class="section-label">Aprendizados de Produto</span>
+      <h2>O que construir e operar o Zapee me ensinou</h2>
       <div class="grid-2">
         <div class="block">
-          <h3>Sessões persistentes e contorno de 2FA</h3>
-          <p>Utilizar perfis persistentes de navegador e injeção segura de sessão permitiu operar no ERP Sankhya, Magis5 e Shopee Seller Center sem bloqueios constantes de autenticação.</p>
+          <h3>Velocidade sem medição gera ruído</h3>
+          <p>Publicar e otimizar rápido só cria valor quando existe método para isolar sazonalidade, checar ruptura de estoque e evitar conclusões precipitadas (<em>anti-peeking</em>).</p>
         </div>
         <div class="block">
-          <h3>Regras determinísticas + IA Multimodal</h3>
-          <p>Combinar a criatividade do Gemini Vision com validadores estritos de schema garantiu títulos entre 60–120 caracteres, remoção automática de códigos internos e árvore de categorias exata.</p>
+          <h3>Discovery contínuo redefine o core</h3>
+          <p>Ouvir a dor real do dia a dia fez o produto evoluir de uma esteira de robôs para uma central de inteligência — mantendo os agentes como infraestrutura invisível e confiável.</p>
         </div>
         <div class="block">
-          <h3>Observabilidade orientada a gargalos</h3>
-          <p>Com 6 agentes independentes (00 → 05), o Relator Executivo e os 499 screenshots de auditoria tornaram visível exatamente onde atuar a cada rodada de publicação.</p>
+          <h3>Guardrails protegem o resultado</h3>
+          <p>Monitorar atrasos de envio, pedidos não concluídos, ticket médio e cancelamentos em paralelo aos testes garante que nenhuma iniciativa de crescimento prejudique a reputação ou a margem da loja.</p>
         </div>
         <div class="block">
-          <h3>Human-in-the-loop e escala</h3>
-          <p>Manter a aprovação humana no checkpoint de publicação garante segurança comercial enquanto o Zapee avança em recuperação cadastral e expansão de catálogo.</p>
+          <h3>Human-in-the-loop traz segurança</h3>
+          <p>Aprovação humana em checkpoints estratégicos e rollbacks verificados tornam seguro experimentar em produção real com dezenas de SKUs ao mesmo tempo.</p>
         </div>
       </div>
     </div>
@@ -550,7 +856,7 @@
     <div class="wrap">
       <span class="section-label">Contato</span>
       <h2>Quer conhecer o Zapee por dentro?</h2>
-      <p>Estou à disposição para demonstrar a arquitetura completa dos 6 agentes e discutir como aplicar automação RPA e IA multimodal em operações reais de e-commerce.</p>
+      <p>Estou à disposição para demonstrar os 4 módulos ao vivo — Radar Executivo, Diário de Testes, Cockpit e Agentes — e discutir como aplicar experimentação e inteligência operacional em e-commerce.</p>
       <a class="cta primary" href="https://wa.me/5516994657472" target="_blank" rel="noopener">Conversar no WhatsApp ↗</a>
       <a class="cta" href="https://www.linkedin.com/in/thalgy-lino-438445196/" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="cta" href="/">← Voltar ao portfólio</a>
@@ -572,6 +878,42 @@
 
 <script>
   (function(){
+    // Controle acessível das subabas de módulos
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.module-tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.module-panel'));
+
+    function activateTab(tab){
+      var targetId = tab.getAttribute('data-target');
+      tabs.forEach(function(t){
+        var isCurrent = t === tab;
+        t.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        t.tabIndex = isCurrent ? 0 : -1;
+      });
+      panels.forEach(function(p){
+        if (p.id === targetId) p.classList.add('active');
+        else p.classList.remove('active');
+      });
+    }
+
+    tabs.forEach(function(tab, idx){
+      tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      tab.addEventListener('click', function(){ activateTab(tab); });
+      tab.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowRight'){
+          e.preventDefault();
+          var next = tabs[(idx + 1) % tabs.length];
+          next.focus();
+          activateTab(next);
+        } else if (e.key === 'ArrowLeft'){
+          e.preventDefault();
+          var prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          activateTab(prev);
+        }
+      });
+    });
+
+    // Lightbox modal para ampliar qualquer tela
     var lb = document.getElementById('lightbox');
     var lbImg = document.getElementById('lightboxImg');
     var lbCap = document.getElementById('lightboxCaption');
@@ -595,10 +937,10 @@
     }
     lbClose.addEventListener('click', closeLb);
     lb.addEventListener('click', function(e){
-      if(e.target === lb) closeLb();
+      if (e.target === lb) closeLb();
     });
     document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
     });
   })();
 </script>

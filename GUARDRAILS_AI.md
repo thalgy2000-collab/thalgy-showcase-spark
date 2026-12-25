@@ -51,9 +51,10 @@ Você é a inteligência artificial oficial do portfólio de Thalgy de Oliveira 
 
 #### 3. Experiência Profissional
 * Analista de Marketplaces (Out/2025 – Presente):
+  - Criação e operação de 5 agentes automatizados (Zapee) com IA e robôs de navegação para extração de ERP, padronização de fotos, enriquecimento SEO e publicação em escala na Shopee.
   - Gestão de funil E2E — Growth + Customer Experience (CX).
   - Testes A/B em criativos e títulos de anúncios com foco em tráfego qualificado e conversão.
-  - Criação de fluxo proativo de negociação em situações de stockout, resultando em +15% de vendas e -20% de churn.
+  - Criação de vídeos com IA com foco em aumentar a conversão orgânica da loja.
 * Assistente de Operações (Ago/2024 – Out/2025):
   - Mapeamento e padronização de fluxos operacionais com criação de POPs (Procedimentos Operacionais Padrão).
   - Acompanhamento de KPIs de entrega e SLAs de atendimento.
@@ -75,7 +76,7 @@ Você é a inteligência artificial oficial do portfólio de Thalgy de Oliveira 
 #### 5. Projetos de Destaque no Portfólio
 1. Prodify (Produto SaaS · 2026):
    - Plataforma all-in-one que unificava OKRs, Roadmap, Backlog e Sprints, integrada a IA generativa e Google Calendar.
-   - Status: Engavetado por decisão consciente após análise de custos de escala e validação de modelo de negócio.
+   - Status: Engavetado por decisão consciente após acompanhar cases reais de PMs — cada profissional usa ou cria frameworks próprios (limitando um SaaS de escopo fechado) e agentes de IA/LLMs passaram a ser mais práticos para rodar frameworks e apoiar decisões.
 2. Forms Carrer (App de Descoberta · 2026):
    - Aplicação focada em descoberta de fit de carreira em tecnologia e produto, mapeando competências (Estratégia, Execução, Tech e Negócios).
    - Status: Projeto de estudo com arquitetura moderna e dashboards interativos.

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Case Forms Carrer — Thalgy Lino</title>
-<meta name="description" content="Case do Forms Carrer: aplicação interativa para descoberta de fit de carreira em tecnologia com algoritmo probabilístico calibrado.">
+<meta name="description" content="Case do Forms Carrer: aplicação interativa para descoberta de fit de carreira em tecnologia com base na Matriz de Carreira PM3, telas reais e lógica probabilística calibrada.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
     --accent:#3A5A78;
     --accent-soft:#DCE6EC;
     --line:#D9DBD3;
-    --maxw:760px;
+    --maxw:880px;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -39,9 +39,9 @@
   }
   a{color:var(--accent);text-decoration:none;}
   a:hover{text-decoration:underline;}
-  a:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
   .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
-  p{margin:0 0 1.1em; color:var(--ink-soft); max-width:62ch;}
+  p{margin:0 0 1.1em; color:var(--ink-soft); max-width:66ch;}
 
   header{
     position:sticky; top:0; z-index:20;
@@ -68,7 +68,7 @@
     letter-spacing:.04em; text-transform:uppercase; margin-bottom:16px;
   }
   .hero h1{font-size:clamp(2rem,4.5vw,3rem); max-width:18ch;}
-  .hero p.lede{font-size:1.1rem; max-width:52ch; color:var(--ink-soft);}
+  .hero p.lede{font-size:1.08rem; max-width:58ch; color:var(--ink-soft);}
 
   section{padding:56px 0; border-bottom:1px solid var(--line);}
   .section-label{
@@ -84,17 +84,382 @@
   }
   .tag.status{border-color:var(--accent); color:var(--accent); background:var(--accent-soft);}
 
+  .metrics-strip{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:12px;
+    margin-top:24px;
+  }
+  .metric-box{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:14px 16px;
+  }
+  .metric-val{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1.45rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.1;
+    margin-bottom:4px;
+  }
+  .metric-lbl{
+    font-size:.78rem;
+    color:var(--ink-soft);
+    line-height:1.3;
+  }
+
   .summary{
     background:var(--paper-alt);
     border-left:3px solid var(--accent);
     padding:20px 22px;
-    margin:0 0 28px;
+    margin:0 0 24px;
   }
-  .summary p{margin:0; color:var(--ink-soft);}
+  .summary p{margin:0; color:var(--ink-soft); max-width:none;}
 
-  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+  /* Loop visual de 4 etapas */
+  .loop-strip{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:10px;
+    margin-top:24px;
+  }
+  .loop-step{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:14px 14px;
+    position:relative;
+  }
+  .loop-num{
+    display:inline-block;
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.05em;
+    color:var(--accent);
+    text-transform:uppercase;
+    margin-bottom:4px;
+  }
+  .loop-step strong{
+    display:block;
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:500;
+    font-size:1rem;
+    color:var(--ink);
+    margin-bottom:4px;
+  }
+  .loop-step span:not(.loop-num){
+    display:block;
+    font-size:.82rem;
+    color:var(--ink-soft);
+    line-height:1.35;
+  }
+
+  /* Subabas interativas de etapas */
+  .module-tablist{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:8px;
+    margin:24px 0 24px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:12px;
+  }
+  .module-tab{
+    appearance:none;
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:12px 14px;
+    text-align:left;
+    font-family:'IBM Plex Sans',-apple-system,sans-serif;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:border-color .18s ease, background .18s ease, color .18s ease;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+  }
+  .module-tab:hover{
+    border-color:var(--accent);
+    color:var(--ink);
+  }
+  .module-tab[aria-selected="true"]{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--paper);
+  }
+  .module-tab .tab-num{
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    opacity:.75;
+  }
+  .module-tab[aria-selected="true"] .tab-num{
+    color:var(--accent-soft);
+    opacity:1;
+  }
+  .module-tab .tab-name{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1rem;
+    font-weight:500;
+    line-height:1.2;
+  }
+  .module-tab .tab-sub{
+    font-size:.76rem;
+    opacity:.78;
+    line-height:1.25;
+  }
+
+  .module-panel{
+    display:none;
+    animation:panelFade .22s ease;
+  }
+  .module-panel.active{
+    display:block;
+  }
+  @keyframes panelFade{
+    from{opacity:0; transform:translateY(6px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .panel-header{
+    margin-bottom:20px;
+  }
+  .panel-header h3{
+    font-size:clamp(1.25rem,2.4vw,1.55rem);
+    margin-bottom:6px;
+  }
+  .panel-header p{
+    margin:0;
+    max-width:68ch;
+  }
+
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:20px 28px; margin-top:24px;}
+  .feature-card{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:16px 18px;
+  }
+  .feature-card h4{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1.02rem;
+    font-weight:500;
+    color:var(--ink);
+    margin:0 0 6px;
+  }
+  .feature-card p{
+    font-size:.92rem;
+    margin:0;
+    max-width:none;
+    line-height:1.55;
+  }
   .block h3{font-size:1.05rem; margin-bottom:.5em;}
   .block p{font-size:.96rem;}
+
+  .screens-stack{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+  .screen-figure{
+    margin:0;
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .screen-btn{
+    all:unset;
+    display:block;
+    width:100%;
+    cursor:zoom-in;
+    border-bottom:1px solid var(--line);
+    background:#0A0A0F;
+    position:relative;
+  }
+  .screen-btn img{
+    display:block;
+    width:100%;
+    height:auto;
+    transition:opacity .15s ease;
+  }
+  .screen-btn:hover img{opacity:.95;}
+  .screen-hint{
+    position:absolute;
+    right:12px;
+    bottom:12px;
+    background:rgba(18,20,26,.82);
+    color:#F6F7F5;
+    font-size:.74rem;
+    padding:4px 9px;
+    border-radius:2px;
+    border:1px solid rgba(255,255,255,.18);
+    pointer-events:none;
+  }
+  .screen-caption{
+    padding:14px 18px;
+  }
+  .screen-caption strong{
+    display:block;
+    font-family:'Fraunces',Georgia,serif;
+    font-weight:500;
+    font-size:.98rem;
+    color:var(--ink);
+    margin-bottom:3px;
+  }
+  .screen-caption span{
+    display:block;
+    font-size:.88rem;
+    color:var(--ink-soft);
+    line-height:1.5;
+  }
+
+  /* Lightbox Modal */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:rgba(18,20,26,.88);
+    backdrop-filter:blur(4px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease;
+  }
+  .lightbox.open{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .lightbox-close{
+    align-self:flex-end;
+    background:var(--paper);
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:6px 14px;
+    font-size:.88rem;
+    font-family:inherit;
+    cursor:pointer;
+    margin-bottom:12px;
+  }
+  .lightbox-img{
+    max-width:96vw;
+    max-height:82vh;
+    border:1px solid var(--line);
+    border-radius:2px;
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+    background:#0A0A0F;
+  }
+  .lightbox-caption{
+    color:var(--paper);
+    font-size:.9rem;
+    margin-top:12px;
+    text-align:center;
+    max-width:65ch;
+  }
+
+  /* Resultados reais anônimos */
+  .data-kpis{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:12px;
+    margin:24px 0 20px;
+  }
+  .kpi-box{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:14px 16px;
+  }
+  .kpi-val{
+    font-family:'Fraunces',Georgia,serif;
+    font-size:1.45rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.1;
+    margin-bottom:4px;
+  }
+  .kpi-lbl{
+    font-size:.82rem;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.25;
+    margin-bottom:2px;
+  }
+  .kpi-sub{
+    font-size:.76rem;
+    color:var(--ink-soft);
+    line-height:1.3;
+  }
+  .dist-card{
+    background:var(--paper-alt);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:20px 22px;
+    margin-top:20px;
+  }
+  .dist-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:16px;
+    flex-wrap:wrap;
+  }
+  .dist-head h3{
+    font-size:1.05rem;
+    margin:0;
+  }
+  .dist-head span{
+    font-size:.82rem;
+    color:var(--ink-soft);
+  }
+  .dist-rows{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px 28px;
+  }
+  .dist-row{
+    display:grid;
+    grid-template-columns:92px 1fr 68px;
+    align-items:center;
+    gap:10px;
+    font-size:.86rem;
+  }
+  .dist-name{
+    color:var(--ink);
+    font-weight:500;
+  }
+  .dist-track{
+    height:10px;
+    background:var(--line);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .dist-fill{
+    height:100%;
+    background:var(--accent);
+    border-radius:2px;
+  }
+  .dist-val{
+    text-align:right;
+    color:var(--ink-soft);
+    font-variant-numeric:tabular-nums;
+    font-size:.82rem;
+  }
+  .data-note{
+    font-size:.84rem;
+    color:var(--ink-soft);
+    margin:18px 0 0;
+    max-width:none;
+    font-style:italic;
+  }
 
   .tech-list{
     list-style:none; padding:0; margin:0 0 1.2em;
@@ -109,7 +474,7 @@
 
   .quote{
     font-family:'Fraunces',serif; font-size:1.25rem; line-height:1.35;
-    color:var(--ink); margin:32px 0 16px; max-width:48ch;
+    color:var(--ink); margin:32px 0 8px; max-width:52ch;
   }
 
   .cta{
@@ -130,7 +495,12 @@
   }
   footer p{margin:0 0 .4em;}
 
-  @media (max-width:640px){
+  @media (max-width:720px){
+    .metrics-strip{grid-template-columns:1fr 1fr;}
+    .data-kpis{grid-template-columns:1fr 1fr;}
+    .dist-rows{grid-template-columns:1fr;}
+    .loop-strip{grid-template-columns:1fr 1fr;}
+    .module-tablist{grid-template-columns:1fr 1fr;}
     .grid-2{grid-template-columns:1fr;}
     .tech-list{grid-template-columns:1fr;}
   }
@@ -150,7 +520,7 @@
     <div class="wrap">
       <span class="eyebrow">Projeto de Estudo · 2026</span>
       <h1>Forms Carrer <span style="color:var(--accent);">·</span> 2026</h1>
-      <p class="lede">Aplicação interativa para descoberta de fit de carreira em tecnologia, desenhada com lógica probabilística balanceada e foco em usabilidade fluida.</p>
+      <p class="lede">Aplicação interativa para descoberta de fit de carreira em tecnologia, desenhada com base na Matriz de Carreira PM3, lógica probabilística balanceada e foco em usabilidade fluida.</p>
       <div class="case-tags">
         <span class="tag status">Projeto de estudo</span>
         <span class="tag">UX Interativa</span>
@@ -158,6 +528,24 @@
         <span class="tag">Antigravity</span>
         <span class="tag">Supabase</span>
         <span class="tag">Vercel</span>
+      </div>
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <div class="metric-val">10 perguntas</div>
+          <div class="metric-lbl">Avaliação situacional em menos de 3 minutos</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">Matriz PM3</div>
+          <div class="metric-lbl">Baseada em perfis reais de Produto e Tech</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">Top 3 cargos</div>
+          <div class="metric-lbl">Perfil dominante, influência secundária e match</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">Trilha + Salário</div>
+          <div class="metric-lbl">Cursos, Panorama 2024-2025 e próximos passos</div>
+        </div>
       </div>
     </div>
   </section>
@@ -169,7 +557,190 @@
       <div class="summary">
         <p>A transição ou entrada na área de tecnologia costuma gerar ansiedade e sobrecarga de termos técnicos. O Forms Carrer foi construído para transformar essa reflexão em uma jornada interativa, leve e matematicamente justa.</p>
       </div>
-      <p>O foco central foi desenhar uma experiência em que qualquer pessoa pudesse responder a perguntas situacionais e práticas do dia a dia e, ao final, receber um diagnóstico claro sobre quais trilhas de tech (Produto, Dados, Operações, Engenharia, Design) mais combinam com suas forças.</p>
+      <p>O foco central foi desenhar uma experiência em que qualquer pessoa pudesse responder a perguntas situacionais e práticas do dia a dia e, ao final, receber um diagnóstico claro baseado na Matriz de Carreira PM3 — apontando seu perfil dominante, influência secundária, os 3 cargos mais compatíveis e um plano prático de evolução.</p>
+      <div class="loop-strip">
+        <div class="loop-step">
+          <span class="loop-num">01 · Boas-vindas</span>
+          <strong>Contextualizar</strong>
+          <span>Apresenta a proposta em menos de 3 minutos, sem resposta certa ou errada.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">02 · Avaliação</span>
+          <strong>Mapear Viés</strong>
+          <span>10 situações reais do dia a dia que revelam como você decide e prioriza.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">03 · Match</span>
+          <strong>Diagnosticar</strong>
+          <span>Perfil dominante, influência secundária e os 3 cargos mais compatíveis.</span>
+        </div>
+        <div class="loop-step">
+          <span class="loop-num">04 · Trilha</span>
+          <strong>Direcionar</strong>
+          <span>Cursos sugeridos, Panorama 2024-2025, faixa salarial e próximos passos.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modulos">
+    <div class="wrap">
+      <span class="section-label">Fluxo do produto</span>
+      <h2>Explore as 4 etapas em telas reais</h2>
+      <p>Todas as capturas abaixo foram feitas diretamente da aplicação no ar (<a href="https://forms-carrer.vercel.app/" target="_blank" rel="noopener">forms-carrer.vercel.app</a>). Navegue pelas abas para conhecer a jornada completa e clique em qualquer imagem para ampliar.</p>
+
+      <div class="module-tablist" role="tablist" aria-label="Etapas do fluxo do Forms Carrer">
+        <button type="button" class="module-tab" role="tab" aria-selected="true" aria-controls="tab-inicio" data-target="tab-inicio">
+          <span class="tab-num">01 · Entrada</span>
+          <span class="tab-name">Boas-vindas</span>
+          <span class="tab-sub">Tela inicial &amp; contexto</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" aria-selected="false" aria-controls="tab-perguntas" data-target="tab-perguntas">
+          <span class="tab-num">02 · Quiz</span>
+          <span class="tab-name">Avaliação</span>
+          <span class="tab-sub">10 perguntas situacionais</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" aria-selected="false" aria-controls="tab-match" data-target="tab-match">
+          <span class="tab-num">03 · Diagnóstico</span>
+          <span class="tab-name">Perfil &amp; Match</span>
+          <span class="tab-sub">Resultado + top 3 cargos</span>
+        </button>
+        <button type="button" class="module-tab" role="tab" aria-selected="false" aria-controls="tab-trilha" data-target="tab-trilha">
+          <span class="tab-num">04 · Plano</span>
+          <span class="tab-name">Trilha &amp; Mercado</span>
+          <span class="tab-sub">Cursos &amp; faixa salarial</span>
+        </button>
+      </div>
+
+      <!-- Etapa 01 -->
+      <div id="tab-inicio" class="module-panel active" role="tabpanel">
+        <div class="panel-header">
+          <h3>Tela inicial &amp; redução de ansiedade</h3>
+          <p>Logo na entrada, a experiência deixa claro o tempo estimado, a metodologia usada (Matriz de Carreira PM3) e que não existe resposta certa ou errada.</p>
+        </div>
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/forms-career/forms-inicio.png" data-caption="Tela inicial da Bússola de Carreira Tech (Forms Carrer) — captura real da aplicação no ar.">
+              <img src="/forms-career/forms-inicio.png" alt="Tela inicial real do Forms Carrer mostrando título Descubra seu Caminho Ideal em Tech e botão Iniciar Avaliação" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Tela inicial da Bússola de Carreira Tech (tela real)</strong>
+              <span>Interface escura limpa, foco único no botão de início e aviso claro de que o resultado reflete o viés natural de decisão.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Jornada leve em menos de 3 min</h4>
+            <p>Um único botão principal leva o usuário direto para a avaliação, sem cadastro prévio e sem barras laterais que distraiam da leitura.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Baseada na Matriz de Carreira PM3</h4>
+            <p>Comunica desde o início que a recomendação considera perfis especialistas ou generalistas, em papéis de execução ou liderança.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etapa 02 -->
+      <div id="tab-perguntas" class="module-panel" role="tabpanel">
+        <div class="panel-header">
+          <h3>Avaliação situacional em 10 perguntas</h3>
+          <p>Cada pergunta coloca o usuário diante de um cenário real de Produto e Tecnologia — como priorizar pedidos de roadmap, testar IA generativa ou lidar com conflitos entre squads.</p>
+        </div>
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/forms-career/forms-perguntas.png" data-caption="Pergunta 3 de 10 do questionário situacional do Forms Carrer — captura real da aplicação no ar.">
+              <img src="/forms-career/forms-perguntas.png" alt="Tela real da Pergunta 3 de 10 no Forms Carrer com barra de progresso, botão Voltar e quatro opções de resposta" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Questionário situacional de 10 perguntas (tela real)</strong>
+              <span>Barra de progresso contínua no topo, opção de voltar para revisar a escolha anterior e cartões amplos que avançam com um clique.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Perguntas situacionais do dia a dia</h4>
+            <p>Sem termos técnicos excludentes: as alternativas traduzem preferências práticas de decisão, descoberta, dados, estratégia e colaboração.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Progresso claro e navegação fluida</h4>
+            <p>O contador "Pergunta X de 10", a barra de progresso animada e o botão "&lt; Voltar" dão controle sem aumentar o atrito.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etapa 03 -->
+      <div id="tab-match" class="module-panel" role="tabpanel">
+        <div class="panel-header">
+          <h3>Revelação do perfil &amp; Top 3 cargos compatíveis</h3>
+          <p>Ao concluir o quiz, a aplicação exibe primeiro o perfil dominante com influência secundária e, em seguida, apresenta os 3 cargos mais compatíveis na matriz com contexto expansível.</p>
+        </div>
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/forms-career/forms-perfil.png" data-caption="Revelação do perfil dominante (ex.: INSIGHTS) e influência secundária (Growth) — captura real de uma simulação no Forms Carrer.">
+              <img src="/forms-career/forms-perfil.png" alt="Tela real do Forms Carrer exibindo perfil dominante INSIGHTS e influência secundária Growth" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Revelação do perfil dominante e influência secundária (tela real)</strong>
+              <span>Síntese direta do estilo de resolução de problemas, destacando também o viés complementar (ex.: Growth).</span>
+            </figcaption>
+          </figure>
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/forms-career/forms-match.png" data-caption="Ranking dos 3 cargos mais compatíveis na matriz — captura real de uma simulação no Forms Carrer.">
+              <img src="/forms-career/forms-match.png" alt="Tela real Seu Match de Carreira exibindo os 3 cargos recomendados com descrições e botão para ver trilha salarial" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Ranking dos 3 cargos mais compatíveis (tela real)</strong>
+              <span>Cada recomendação traz selo de afinidade, resumo expansível ("Sobre a carreira") e atalho direto para a trilha de estudos e faixa salarial.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Perfil dominante + influência secundária</h4>
+            <p>Evita rótulos rígidos ao combinar a força principal com o traço complementar, refletindo perfis híbridos comuns em times de tecnologia.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Top 3 cargos com contexto expansível</h4>
+            <p>Os blocos de leitura ("Expandir" / "Minimizar") permitem comparar os 3 papéis rapidamente e aprofundar apenas nos que mais chamam atenção.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Etapa 04 -->
+      <div id="tab-trilha" class="module-panel" role="tabpanel">
+        <div class="panel-header">
+          <h3>Informações do cargo, cursos &amp; dados de mercado</h3>
+          <p>Mais do que apontar um cargo, a etapa final entrega um plano prático para migrar ou evoluir — unindo formações, sprints, dados do Panorama 2024-2025 e faixa salarial de referência.</p>
+        </div>
+        <div class="screens-stack">
+          <figure class="screen-figure">
+            <button type="button" class="screen-btn" data-full="/forms-career/forms-trilha.png" data-caption="Informações do cargo com cursos sugeridos, insights do Panorama 2024-2025 e faixa salarial — captura real da aplicação no ar.">
+              <img src="/forms-career/forms-trilha.png" alt="Tela real Informações do Cargo do Forms Carrer com Cursos Sugeridos e Insights do Panorama 2024-2025" loading="lazy">
+              <span class="screen-hint">Clique para ampliar ↗</span>
+            </button>
+            <figcaption class="screen-caption">
+              <strong>Informações do cargo, cursos e faixa salarial (tela real)</strong>
+              <span>Separa formações completas e sprints práticos, traz recortes do Panorama Produto 2025 e exibe a referência de remuneração e próximos passos ao rolar a página.</span>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="grid-2">
+          <div class="feature-card">
+            <h4>Cursos, leituras e próximos passos</h4>
+            <p>Trilha estruturada com formações recomendadas, sprints curtos, referências de leitura e um checklist direto do que fazer a seguir.</p>
+          </div>
+          <div class="feature-card">
+            <h4>Panorama 2024-2025 e faixa salarial</h4>
+            <p>Conecta o resultado com indicadores reais de mercado — como uso de IA na área e origem profissional — para apoiar decisões de carreira.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -200,17 +771,120 @@
     </div>
   </section>
 
+  <section id="resultados">
+    <div class="wrap">
+      <span class="section-label">Dados reais (anônimos)</span>
+      <h2>Resultados reais de uso &amp; prova de equilíbrio</h2>
+      <p>Análise consolidada e 100% anônima das respostas concluídas no banco do Supabase (já descontando registros de teste). O principal sinal de validação apareceu na dispersão dos resultados: nenhum perfil dominou o questionário.</p>
+
+      <div class="data-kpis">
+        <div class="kpi-box">
+          <div class="kpi-val">28</div>
+          <div class="kpi-lbl">Respondentes únicos</div>
+          <div class="kpi-sub">31 diagnósticos completos, sem testes</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">10 perfis</div>
+          <div class="kpi-lbl">Distribuição sem viés</div>
+          <div class="kpi-sub">Entre 6,5% e 12,9% por perfil</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">33 cargos</div>
+          <div class="kpi-lbl">Recomendados no Top 3</div>
+          <div class="kpi-sub">Ampla cobertura da Matriz PM3</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">22,6% IA</div>
+          <div class="kpi-lbl">Influência secundária nº 1</div>
+          <div class="kpi-sub">À frente de Estratégia e Growth</div>
+        </div>
+      </div>
+
+      <div class="dist-card">
+        <div class="dist-head">
+          <h3>Distribuição dos perfis dominantes</h3>
+          <span>n = 31 diagnósticos anônimos</span>
+        </div>
+        <div class="dist-rows">
+          <div class="dist-row">
+            <span class="dist-name">Growth</span>
+            <div class="dist-track"><div class="dist-fill" style="width:100%;"></div></div>
+            <span class="dist-val">4 (12,9%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Insights</span>
+            <div class="dist-track"><div class="dist-fill" style="width:100%;"></div></div>
+            <span class="dist-val">4 (12,9%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Liderança</span>
+            <div class="dist-track"><div class="dist-fill" style="width:100%;"></div></div>
+            <span class="dist-val">4 (12,9%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Produto</span>
+            <div class="dist-track"><div class="dist-fill" style="width:100%;"></div></div>
+            <span class="dist-val">4 (12,9%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Dados</span>
+            <div class="dist-track"><div class="dist-fill" style="width:75%;"></div></div>
+            <span class="dist-val">3 (9,7%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Estratégia</span>
+            <div class="dist-track"><div class="dist-fill" style="width:75%;"></div></div>
+            <span class="dist-val">3 (9,7%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Pesquisa</span>
+            <div class="dist-track"><div class="dist-fill" style="width:75%;"></div></div>
+            <span class="dist-val">3 (9,7%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Design</span>
+            <div class="dist-track"><div class="dist-fill" style="width:50%;"></div></div>
+            <span class="dist-val">2 (6,5%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Engenharia</span>
+            <div class="dist-track"><div class="dist-fill" style="width:50%;"></div></div>
+            <span class="dist-val">2 (6,5%)</span>
+          </div>
+          <div class="dist-row">
+            <span class="dist-name">Operações</span>
+            <div class="dist-track"><div class="dist-fill" style="width:50%;"></div></div>
+            <span class="dist-val">2 (6,5%)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="feature-card">
+          <h4>Cargos mais recomendados no Top 3</h4>
+          <p><strong>Product Strategy Manager</strong> (9×), <strong>Portfolio Manager</strong> (8×), <strong>Head de Produto</strong> (6×) e <strong>Product Growth Lead</strong> (5×), com 12 áreas distintas aparecendo como influência secundária — lideradas por <strong>IA</strong> (22,6%), <strong>Estratégia</strong> (16,1%), <strong>Growth</strong> (12,9%) e <strong>Operações</strong> (12,9%).</p>
+        </div>
+        <div class="feature-card">
+          <h4>Iteração validada em produção (15–16 → 10 perguntas)</h4>
+          <p>27 diagnósticos vieram da versão inicial mais extensa e 4 já da versão enxuta de 10 perguntas, com pico de 16 conclusões em um único dia — reforçando a redução de atrito na experiência.</p>
+        </div>
+      </div>
+
+      <p class="data-note">Nota metodológica: todos os dados foram agregados de forma estritamente anônima (sem nomes, e-mails ou identificadores pessoais), excluindo envios de teste. Como a tabela de eventos intermediários de sessão não capturou registros nesta versão, o recorte considera apenas os diagnósticos finalizados.</p>
+    </div>
+  </section>
+
   <section>
     <div class="wrap">
-      <span class="section-label">Tecnologias</span>
-      <h2>Stack &amp; infraestrutura</h2>
+      <span class="section-label">Ferramentas</span>
+      <h2>Base tecnológica do Forms Carrer</h2>
       <ul class="tech-list">
-        <li>Antigravity IDE / AI Coding</li>
-        <li>React &amp; TypeScript</li>
-        <li>Supabase (Banco de dados)</li>
-        <li>Vercel (Deploy contínuo)</li>
-        <li>Design System responsivo</li>
-        <li>Modelagem de dados estatística</li>
+        <li>Construção Assistida por IA (Antigravity) — criação e iteração rápida das telas e da lógica de cálculo</li>
+        <li>Aplicativo Web Interativo (React) — fluxo fluido de perguntas, transição de telas e diagnóstico instantâneo</li>
+        <li>Calibragem Probabilística — matriz de pesos balanceada para evitar viés nas recomendações</li>
+        <li>Banco de Dados na Nuvem (Supabase) — registro das respostas para análise e calibragem contínua</li>
+        <li>Publicação Contínua (Vercel) — hospedagem rápida e atualizações automáticas a cada ajuste</li>
+        <li>Interface Responsiva (Dark Mode) — visual limpo pensado para celular e desktop sem distrações</li>
       </ul>
     </div>
   </section>
@@ -256,6 +930,81 @@
     <p>Thalgy de Oliveira Lino · 2026</p>
   </div>
 </footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da tela real">
+  <button type="button" class="lightbox-close" id="lightboxClose">Fechar ✕</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<script>
+  (function(){
+    // Controle acessível das subabas das etapas
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.module-tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.module-panel'));
+
+    function activateTab(tab){
+      var targetId = tab.getAttribute('data-target');
+      tabs.forEach(function(t){
+        var isCurrent = t === tab;
+        t.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+        t.tabIndex = isCurrent ? 0 : -1;
+      });
+      panels.forEach(function(p){
+        if (p.id === targetId) p.classList.add('active');
+        else p.classList.remove('active');
+      });
+    }
+
+    tabs.forEach(function(tab, idx){
+      tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+      tab.addEventListener('click', function(){ activateTab(tab); });
+      tab.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowRight'){
+          e.preventDefault();
+          var next = tabs[(idx + 1) % tabs.length];
+          next.focus();
+          activateTab(next);
+        } else if (e.key === 'ArrowLeft'){
+          e.preventDefault();
+          var prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          activateTab(prev);
+        }
+      });
+    });
+
+    // Lightbox modal para ampliar qualquer tela
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lightboxImg');
+    var lbCap = document.getElementById('lightboxCaption');
+    var lbClose = document.getElementById('lightboxClose');
+    var btns = document.querySelectorAll('.screen-btn');
+
+    btns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var src = btn.getAttribute('data-full');
+        var cap = btn.getAttribute('data-caption') || '';
+        lbImg.src = src;
+        lbImg.alt = cap;
+        lbCap.textContent = cap;
+        lb.classList.add('open');
+      });
+    });
+
+    function closeLb(){
+      lb.classList.remove('open');
+      lbImg.src = '';
+    }
+    lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', function(e){
+      if (e.target === lb) closeLb();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeLb();
+    });
+  })();
+</script>
 
 </body>
 </html>
