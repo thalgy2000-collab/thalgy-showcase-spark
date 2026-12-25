@@ -8,6 +8,13 @@
       "when": 1798222241455,
       "tag": "0000_bind_selected_storage_writes_to_owner",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798223026662,
+      "tag": "0001_restrict_profile_reads_to_owner",
+      "breakpoints": true
     }
   ]
 }
