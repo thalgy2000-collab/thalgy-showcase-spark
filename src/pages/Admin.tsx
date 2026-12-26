@@ -232,6 +232,8 @@ const Admin = () => {
   const metrics = useMemo(() => {
     const uniqueSessions = new Set<string>();
     const pageViewsByPage = new Map<string, number>();
+    const sessionOrigin = new Map<string, string>();
+    const sessionDevice = new Map<string, string>();
     const scrollSessions = new Map<number, Set<string>>([
       [25, new Set()],
       [50, new Set()],
@@ -248,12 +250,20 @@ const Admin = () => {
 
     for (const ev of events) {
       uniqueSessions.add(ev.session_id);
+      const meta = getMetadataObject(ev.metadata);
+      const src = typeof meta.source === "string" && meta.source.trim() ? meta.source.trim() : null;
+      const dev = typeof meta.device === "string" && meta.device.trim() ? meta.device.trim() : null;
+      if (src && (!sessionOrigin.has(ev.session_id) || sessionOrigin.get(ev.session_id) === "Acesso direto")) {
+        sessionOrigin.set(ev.session_id, src);
+      }
+      if (dev && !sessionDevice.has(ev.session_id)) {
+        sessionDevice.set(ev.session_id, dev);
+      }
 
       if (ev.event_type === "page_view") {
         pageViews++;
         pageViewsByPage.set(ev.page, (pageViewsByPage.get(ev.page) ?? 0) + 1);
       } else if (ev.event_type === "scroll_depth") {
-        const meta = getMetadataObject(ev.metadata);
         const depth = Number(meta.depth);
         if (scrollSessions.has(depth)) {
           scrollSessions.get(depth)!.add(ev.session_id);
@@ -284,6 +294,33 @@ const Admin = () => {
 
     for (const m of messages) {
       uniqueSessions.add(m.session_id);
+      const meta = getMetadataObject(m.metadata);
+      if (typeof meta.referrer === "string" && meta.referrer.trim() && !sessionOrigin.has(m.session_id)) {
+        try {
+          const refHost = new URL(meta.referrer).host.replace(/^www\./, "");
+          sessionOrigin.set(m.session_id, refHost || meta.referrer);
+        } catch {
+          sessionOrigin.set(m.session_id, meta.referrer);
+        }
+      }
+    }
+
+    const originCounts = new Map<string, number>();
+    for (const sid of uniqueSessions) {
+      const originLabel = sessionOrigin.get(sid) ?? "Não registrado (anterior)";
+      originCounts.set(originLabel, (originCounts.get(originLabel) ?? 0) + 1);
+    }
+
+    const originsChart = Array.from(originCounts.entries())
+      .map(([source, sessoes]) => ({ source, sessoes }))
+      .sort((a, b) => b.sessoes - a.sessoes)
+      .slice(0, 8);
+
+    let desktopSessions = 0;
+    let mobileSessions = 0;
+    for (const dev of sessionDevice.values()) {
+      if (dev === "mobile") mobileSessions++;
+      else if (dev === "desktop") desktopSessions++;
     }
 
     const userQuestions = messages.filter((m) => m.sender === "user").length;
@@ -312,6 +349,9 @@ const Admin = () => {
       chatSessions,
       pagesChart,
       scrollChart,
+      originsChart,
+      desktopSessions,
+      mobileSessions,
       topTargets,
     };
   }, [events, messages]);
@@ -729,6 +769,61 @@ const Admin = () => {
           </div>
         </div>
 
+        {/* Origem dos acessos */}
+        <div className="bg-white border border-[#D9DBD3] rounded-sm p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+            <div>
+              <h2 className="font-['Fraunces',Georgia,serif] text-lg font-medium text-[#12141A]">
+                Origem dos acessos (Referrer &amp; UTM)
+              </h2>
+              <p className="text-xs text-[#565B63] mt-0.5">
+                Dica: use links com <code className="bg-[#EDEFEA] px-1 rounded">?utm_source=linkedin</code>,{" "}
+                <code className="bg-[#EDEFEA] px-1 rounded">?utm_source=curriculo</code> ou{" "}
+                <code className="bg-[#EDEFEA] px-1 rounded">?utm_source=whatsapp</code> para rastrear cada canal com precisão.
+              </p>
+            </div>
+            {(metrics.desktopSessions > 0 || metrics.mobileSessions > 0) && (
+              <span className="text-xs text-[#565B63]">
+                Desktop: <strong className="text-[#12141A]">{metrics.desktopSessions}</strong> · Mobile:{" "}
+                <strong className="text-[#12141A]">{metrics.mobileSessions}</strong>
+              </span>
+            )}
+          </div>
+          {metrics.originsChart.length === 0 ? (
+            <p className="text-sm text-[#565B63] py-10 text-center">
+              Nenhuma origem registrada neste período ainda.
+            </p>
+          ) : (
+            <div className="h-56">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={metrics.originsChart}
+                  layout="vertical"
+                  margin={{ top: 4, right: 20, left: 8, bottom: 4 }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" horizontal={false} />
+                  <XAxis type="number" allowDecimals={false} tick={{ fontSize: 12, fill: "#565B63" }} />
+                  <YAxis
+                    type="category"
+                    dataKey="source"
+                    width={165}
+                    tick={{ fontSize: 11, fill: "#12141A" }}
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "#FFFFFF",
+                      border: "1px solid #D9DBD3",
+                      borderRadius: "2px",
+                      fontSize: "12px",
+                    }}
+                  />
+                  <Bar dataKey="sessoes" name="Sessões" fill="#3A5A78" radius={[0, 2, 2, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+        </div>
+
         {/* Tabs */}
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#D9DBD3] pb-3">
@@ -857,6 +952,7 @@ const Admin = () => {
                           <th className="text-left py-2.5 px-4 font-medium">Data</th>
                           <th className="text-left py-2.5 px-4 font-medium">Tipo</th>
                           <th className="text-left py-2.5 px-4 font-medium">Página</th>
+                          <th className="text-left py-2.5 px-4 font-medium">Origem</th>
                           <th className="text-left py-2.5 px-4 font-medium">Alvo / Detalhe</th>
                           <th className="text-left py-2.5 px-4 font-medium">Sessão</th>
                         </tr>
@@ -880,6 +976,9 @@ const Admin = () => {
                               </td>
                               <td className="py-2 px-4 text-xs text-[#12141A] whitespace-nowrap">
                                 {formatPageLabel(ev.page)}
+                              </td>
+                              <td className="py-2 px-4 text-xs text-[#565B63] whitespace-nowrap">
+                                {typeof meta.source === "string" ? meta.source : "—"}
                               </td>
                               <td className="py-2 px-4 text-xs text-[#565B63] max-w-xs truncate" title={detail}>
                                 {detail}
