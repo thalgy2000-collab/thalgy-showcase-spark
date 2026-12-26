@@ -15,7 +15,11 @@ export default defineConfig(({ mode }) => ({
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   build: {
     rollupOptions: {
-      input: { main: path.resolve(__dirname, "index.html"), "portfolio-events": path.resolve(__dirname, "src/portfolio-events-main.ts") },
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        admin: path.resolve(__dirname, "admin.html"),
+        "portfolio-events": path.resolve(__dirname, "src/portfolio-events-main.ts"),
+      },
       output: { entryFileNames: chunk => chunk.name === "portfolio-events" ? "portfolio-events.js" : "assets/[name]-[hash].js" },
     },
   },
