@@ -8,5 +8,5 @@
 - [x] Identificar a conta indicada para administrar os dados; verificar cadastro antes de atribuir papel.
 
 # Revisão das regras da IA
-- [ ] Atualizar base e guardrails conforme portfólio e informações confirmadas.
-- [ ] Implantar e validar respostas, privacidade e recortes históricos pelo chat.
+- [x] Atualizar base e guardrails conforme portfólio e informações confirmadas.
+- [x] Implantar e validar respostas, privacidade e recortes históricos pelo chat.
